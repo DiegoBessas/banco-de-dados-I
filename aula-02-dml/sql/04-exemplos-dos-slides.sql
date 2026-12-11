@@ -4,7 +4,7 @@
 --
 -- Nos slides os exemplos aparecem com aspas tipográficas (‘ ’), com a tabela "clients"
 -- e com "funcionários". Aqui estão com aspas simples retas e com os nomes das tabelas
--- que existem neste banco (clientes e fornecedores).
+-- que existem neste banco (clientes e funcionarios).
 
 -- ---------------------------------------------------------------
 -- INSERT: as duas formas dos slides, em uma tabela de demonstração
@@ -30,7 +30,7 @@ select nome, idade from clientes;
 select * from clientes where cidade = 'Nova Serrana';       -- igualdade (=)
 select nome, idade from clientes where idade >= 20;           -- comparação numérica
 select * from produtos where preco != 1000.00;                -- diferente (!=; o padrão SQL é <>)
-select nome, cargo, salario from fornecedores where salario > 3000;
+select nome, cargo, salario from funcionarios where salario > 3000;
 
 -- ---------------------------------------------------------------
 -- LIKE (padrão de busca; % representa "qualquer sequência de caracteres")

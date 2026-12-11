@@ -8,7 +8,7 @@
 select * from clientes;
 
 -- Exercício 10: apenas o nome e o salário dos funcionários
-select nome, salario from fornecedores;
+select nome, salario from funcionarios;
 
 -- Exercício 11: produtos com preço maior que 1000,00
 select * from produtos where preco > 1000.00;

@@ -22,11 +22,11 @@ aula-02-dml/
 ├── material/
 │   └── slides-aula-02-dml.pdf               # slides da aula
 ├── diagrama/
-│   └── modelo-er-aula-dml.png               # exercício 1: diagrama ER feito no draw.io
-├── resolucao-original/                      # respostas entregues, sem alterações
+│   └── modelo-er-aula-dml.png               # exercício 1: diagrama ER das três tabelas
+├── resolucao/                               # respostas dos exercícios, já corrigidas
 │   ├── aula_dml.sql                         # script com as respostas dos exercícios 2 a 13
 │   └── exercicios-ddl-e-dml.docx            # documento com enunciados e respostas
-└── sql/                                     # a mesma resolução, pronta para executar
+└── sql/                                     # a mesma resolução dividida em scripts executáveis
     ├── 00-criar-banco.sql                   # exercício 2
     ├── 01-criar-tabelas.sql                 # exercício 3
     ├── 02-inserir-dados.sql                 # exercícios 4 a 8
@@ -34,7 +34,7 @@ aula-02-dml/
     └── 04-exemplos-dos-slides.sql           # INSERT, SELECT, WHERE, LIKE e ORDER BY dos slides
 ```
 
-A pasta `resolucao-original/` guarda as respostas exatamente como foram feitas. A pasta `sql/` traz a mesma resolução em scripts numerados que podem ser executados do início ao fim; as diferenças entre as duas estão em [Observações sobre a resolução](#observações-sobre-a-resolução).
+A pasta `resolucao/` guarda as respostas no formato em que foram feitas na aula (um arquivo `.sql` com os blocos numerados e o documento Word). A pasta `sql/` traz a **mesma resolução** dividida em scripts numerados, mais os exemplos dos slides. As duas versões foram executadas e geram bancos idênticos (estrutura e dados). As correções feitas em relação às respostas originais estão em [Correções aplicadas à resolução](#correções-aplicadas-à-resolução).
 
 ## Conceitos
 
@@ -118,7 +118,7 @@ Sem `ORDER BY`, uma tabela **não tem ordem definida**. `ASC` (crescente) é o p
 
 ### Modelo (exercício 1)
 
-Diagrama ER feito no draw.io, com as três tabelas da lista:
+Diagrama ER com as três tabelas da lista. A tabela dos funcionários mostra a estrutura final, com o `salario` acrescentado no exercício 6:
 
 ![Diagrama ER do banco aula_dml](diagrama/modelo-er-aula-dml.png)
 
@@ -128,7 +128,7 @@ Diagrama ER feito no draw.io, com as três tabelas da lista:
 |---|---|---|
 | 1 | Criar o ER no draw.io | [`diagrama/modelo-er-aula-dml.png`](diagrama/modelo-er-aula-dml.png) |
 | 2 | Criar o banco `aula_dml` | [`sql/00-criar-banco.sql`](sql/00-criar-banco.sql) |
-| 3 | Criar as tabelas com DDL (`clientes`, `produtos`, `fornecedores`) | [`sql/01-criar-tabelas.sql`](sql/01-criar-tabelas.sql) |
+| 3 | Criar as tabelas com DDL (`clientes`, `produtos`, `funcionarios`) | [`sql/01-criar-tabelas.sql`](sql/01-criar-tabelas.sql) |
 | 4 | Inserir 3 clientes | [`sql/02-inserir-dados.sql`](sql/02-inserir-dados.sql) |
 | 5 | Cadastrar 2 produtos | `sql/02-inserir-dados.sql` |
 | 6 | Adicionar 2 funcionários, informando cargo e salário | `sql/02-inserir-dados.sql` |
@@ -162,7 +162,7 @@ create table produtos (
     grupo varchar(20)
 );
 
-create table fornecedores (
+create table funcionarios (
     id integer primary key,
     nome varchar(100),
     cargo varchar(50)
@@ -179,18 +179,18 @@ insert into clientes values (3, 'Silva',  23, 'Rua 3', 'Bairro C', 'Nova Serrana
 
 -- 5: produtos
 insert into produtos values (1, 'Xbox',    10, 4000.00, 'Videogames');
-insert into produtos values (2, 'Monitor', 20,  800.00, 'Peiféricos');
+insert into produtos values (2, 'Monitor', 20,  800.00, 'Periféricos');
 
 -- 6: funcionários (o salário é acrescentado à tabela com ALTER TABLE)
-alter table fornecedores add column salario numeric(10,2);
-insert into fornecedores values (1, 'Diego',  'Engenheiro', 5000.00);
-insert into fornecedores values (2, 'Bessas', 'Estagiário', 1500.00);
+alter table funcionarios add column salario numeric(10,2);
+insert into funcionarios values (1, 'Diego',  'Engenheiro', 5000.00);
+insert into funcionarios values (2, 'Bessas', 'Estagiário', 1500.00);
 
 -- 7: cliente de São Paulo
 insert into clientes values (4, 'Maria Souza', 30, 'Rua 4', 'Bairro D', 'São Paulo', 'SP', '01000-001');
 
 -- 8: novo produto
-insert into produtos values (3, 'Notebook Dell', 10, 3500.00, 'Notebooks');
+insert into produtos values (3, 'Notebook Dell', 10, 3500.00, 'Notebook');
 ```
 
 ### Consultas e resultados (exercícios 9 a 13)
@@ -206,7 +206,7 @@ Resultados conferidos no PostgreSQL 16.15, executando os scripts de `sql/` em um
 | 3 | Silva | 23 | Rua 3 | Bairro C | Nova Serrana | MG | 35517-000 |
 | 4 | Maria Souza | 30 | Rua 4 | Bairro D | São Paulo | SP | 01000-001 |
 
-**10.** `select nome, salario from fornecedores;` — 2 linhas:
+**10.** `select nome, salario from funcionarios;` — 2 linhas:
 
 | nome | salario |
 |---|---|
@@ -219,19 +219,23 @@ Resultados conferidos no PostgreSQL 16.15, executando os scripts de `sql/` em um
 
 **13.** `select * from produtos where quantidade > 0;` — 3 linhas (Xbox, Monitor e Notebook Dell; todos têm estoque).
 
-## Observações sobre a resolução
+## Correções aplicadas à resolução
 
-A pasta `resolucao-original/` preserva as respostas como foram entregues. Ao executá-las em um PostgreSQL de verdade, estes foram os pontos encontrados (registrados de forma neutra):
+Ao executar as respostas feitas na aula em um PostgreSQL de verdade, foram encontrados quatro pontos, todos corrigidos em `resolucao/` e em `sql/`:
 
-1. **CEP sem aspas.** Nos `insert` dos clientes o CEP foi escrito como `35517-000` e `01000-001`, sem aspas. O PostgreSQL lê isso como uma subtração (`35517 - 0` e `1000 - 1`) e grava o resultado como texto: os três primeiros clientes ficam com CEP `35517` e Maria Souza com `999`. Em `sql/02-inserir-dados.sql` os CEPs estão entre aspas e ficam gravados como `35517-000` e `01000-001`.
-2. **Execução do arquivo inteiro.** O `aula_dml.sql` não tem ponto e vírgula entre os comandos; por isso, executado de uma vez (por exemplo, com `psql -f`), o PostgreSQL o lê como um único comando e retorna erro de sintaxe. Ele funciona quando os comandos são executados um a um, como numa aula no pgAdmin. Os scripts de `sql/` terminam cada comando com `;`.
-3. **Nome da tabela dos funcionários.** O enunciado fala em "tabela funcionários" (o slide de exemplo usa `funcionários`), mas o modelo ER e o script usam a tabela `fornecedores` (`id`, `nome`, `cargo`), à qual o `salario` é acrescentado por `ALTER TABLE`. Em `sql/` o nome `fornecedores` foi mantido.
-4. **Dados de texto.** O grupo do Monitor ficou escrito `Peiféricos` e o do notebook, `Notebooks` (o enunciado do exercício 8 diz "Notebook"). Ambos foram mantidos como na resolução original.
+| # | Como estava | O que acontecia | Como ficou |
+|---|---|---|---|
+| 1 | CEP sem aspas: `35517-000` e `01000-001` | O PostgreSQL lê como subtração (`35517 - 0` e `1000 - 1`) e grava `35517` nos três primeiros clientes e `999` na Maria Souza | CEP entre aspas simples: gravado como `35517-000` e `01000-001` |
+| 2 | Comandos sem ponto e vírgula | Executado de uma vez (por exemplo, com `psql -f`), o arquivo é lido como um único comando e retorna erro de sintaxe; só funcionava comando a comando | Cada comando termina com `;` e o arquivo roda do início ao fim |
+| 3 | Tabela dos funcionários chamada `fornecedores` | O enunciado pede a "tabela funcionários" (e o slide de exemplo usa `funcionários`); o nome não correspondia ao conteúdo (nome, cargo e salário de funcionários) | Tabela `funcionarios` (sem acento, pelo padrão de nomes da Aula 01), no SQL, no `.docx` e no diagrama |
+| 4 | Textos dos dados: `Peiféricos` e `Notebooks` | Erro de digitação no grupo do Monitor; o enunciado do exercício 8 pede o grupo "Notebook" | `Periféricos` e `Notebook` |
+
+O **diagrama ER** foi redesenhado para refletir a tabela `funcionarios` (incluindo o `salario`) e para que os nomes coincidam com as colunas do SQL (`endereco` e `descricao`, que apareciam como `endereço` e `descricao-`). O `.docx` recebeu o novo diagrama.
 
 ## Observações sobre os slides
 
 1. **Aspas tipográficas.** Os exemplos dos slides usam aspas curvas (`‘Nova Serrana’`). Copiadas para o pgAdmin, geram `syntax error`; o SQL exige aspas simples retas (`'Nova Serrana'`).
-2. **Nomes de tabelas nos exemplos de `LIKE`.** Usam `clients` (em inglês) e, no exemplo de `WHERE`, `funcionários`. Nenhuma das duas existe no banco criado na aula (`clientes` e, no modelo da lista, `fornecedores`). Em `sql/04-exemplos-dos-slides.sql` os exemplos usam os nomes reais.
+2. **Nomes de tabelas nos exemplos de `LIKE`.** Usam `clients` (em inglês) e, no exemplo de `WHERE`, `funcionários`. No banco criado na aula as tabelas se chamam `clientes` e `funcionarios` (sem acento, pelo padrão de nomes da Aula 01), então esses exemplos, copiados como estão, retornam `relation does not exist`. Em `sql/04-exemplos-dos-slides.sql` os exemplos usam os nomes reais.
 3. **Os dois exemplos de `INSERT`** usam o mesmo `id` (1). Executados em sequência na mesma tabela, o segundo falha por violar a chave primária (`duplicate key value`). No script, os ids são 1 e 2.
 
 ## Como executar

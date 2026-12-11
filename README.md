@@ -28,7 +28,7 @@ banco-de-dados-I/
     ├── README.md
     ├── material/        # slides
     ├── diagrama/        # diagrama ER
-    ├── resolucao-original/   # respostas entregues, sem alterações
+    ├── resolucao/       # respostas dos exercícios (SQL e Word)
     └── sql/             # scripts SQL executáveis
 ```
 
@@ -42,5 +42,5 @@ banco-de-dados-I/
 
 - Uma pasta por aula, nomeada `aula-NN-tema`.
 - Scripts SQL numerados (`00-`, `01-`, ...) na ordem em que devem ser executados.
-- Material original em `material/`, sem alterações; respostas entregues em `resolucao-original/`, quando existirem, também sem alterações.
+- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/`, quando existirem.
 - Nenhuma senha ou dado de conexão é guardado no repositório.

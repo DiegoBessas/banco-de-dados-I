@@ -3,7 +3,7 @@
 -- Banco: aula_dml   (crie com 00-criar-banco.sql e conecte-se a ele antes de executar)
 --
 -- Pode ser executado inteiro. Para repetir, apague as tabelas antes:
---   drop table clientes; drop table produtos; drop table fornecedores;
+--   drop table clientes; drop table produtos; drop table funcionarios;
 
 create table clientes (
     id integer primary key,
@@ -24,7 +24,7 @@ create table produtos (
     grupo varchar(20)
 );
 
-create table fornecedores (
+create table funcionarios (
     id integer primary key,
     nome varchar(100),
     cargo varchar(50)
