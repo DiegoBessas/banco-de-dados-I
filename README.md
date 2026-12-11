@@ -12,6 +12,7 @@ Disciplina cursada no **2º período**, com o professor **Saulo Morais**. Introd
 |---|---|---|
 | [01](aula-01-introducao-e-ddl/) | Introdução a banco de dados e DDL | Modelo relacional, PostgreSQL, ERD, tipos de dados, padrões de nomes, `CREATE` / `ALTER` / `DROP`, `NOT NULL`; atividade da tabela `funcionarios` e lista de 8 exercícios de DDL |
 | [02](aula-02-dml/) | DML: inserir e consultar dados | `INSERT`, `SELECT`, `WHERE`, `LIKE` e `ORDER BY`; diagrama ER, banco `aula_dml` e lista de 13 exercícios |
+| [03](aula-03-fk-e-inner-join/) | Chave estrangeira (FK) e `INNER JOIN` | Relacionamentos 1:N, 1:1 e N:N, tabela de junção, chave primária composta, alias e ações em cascata; exercícios dos slides e lista de 15 exercícios |
 
 *A tabela é atualizada a cada aula adicionada ao repositório.*
 
@@ -24,23 +25,29 @@ banco-de-dados-I/
 │   ├── README.md        # contexto, conceitos, atividades e como executar
 │   ├── material/        # slides e enunciados originais (PDF)
 │   └── sql/             # scripts SQL, numerados na ordem de execução
-└── aula-02-dml/
+├── aula-02-dml/
+│   ├── README.md
+│   ├── material/        # slides
+│   ├── diagrama/        # diagrama ER
+│   ├── resolucao/       # respostas dos exercícios (SQL e Word)
+│   └── sql/             # scripts SQL executáveis
+└── aula-03-fk-e-inner-join/
     ├── README.md
-    ├── material/        # slides
-    ├── diagrama/        # diagrama ER
-    ├── resolucao/       # respostas dos exercícios (SQL e Word)
-    └── sql/             # scripts SQL executáveis
+    ├── material/            # slides e lista de exercícios
+    ├── diagrama/            # diagrama ER (PNG e draw.io)
+    ├── resolucao-original/  # arquivos como foram feitos na aula, sem alterações
+    └── sql/                 # scripts SQL executáveis
 ```
 
 ## Como usar
 
 1. Instale o [PostgreSQL](https://www.postgresql.org/download/) (os scripts foram testados na versão 16) e, se quiser uma interface gráfica, o [pgAdmin](https://www.pgadmin.org/).
 2. Entre na pasta da aula e leia o `README.md` dela: ele traz a ordem de execução dos scripts, tanto pelo pgAdmin quanto pelo `psql`.
-3. Os scripts de cada aula criam bancos de teste próprios (por exemplo, `aula01`, `aula_ddl` e `aula_dml`), sem tocar em outros bancos do servidor.
+3. Os scripts de cada aula criam bancos de teste próprios (por exemplo, `aula01`, `aula_ddl`, `aula_dml` e `aula_fk`), sem tocar em outros bancos do servidor.
 
 ## Convenções do repositório
 
 - Uma pasta por aula, nomeada `aula-NN-tema`.
 - Scripts SQL numerados (`00-`, `01-`, ...) na ordem em que devem ser executados.
-- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/`, quando existirem.
+- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/` ou, quando há versão corrigida, os arquivos como feitos na aula em `resolucao-original/`.
 - Nenhuma senha ou dado de conexão é guardado no repositório.
