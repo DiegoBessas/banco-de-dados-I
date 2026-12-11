@@ -33,9 +33,9 @@ banco-de-dados-I/
 │   └── sql/             # scripts SQL executáveis
 └── aula-03-fk-e-inner-join/
     ├── README.md
-    ├── material/            # slides e lista de exercícios
+    ├── material/            # slides, lista de exercícios e errata dos slides
     ├── diagrama/            # diagrama ER (PNG e draw.io)
-    ├── resolucao-original/  # arquivos como foram feitos na aula, sem alterações
+    ├── resolucao/           # respostas dos exercícios (SQL e Word), corrigidas
     └── sql/                 # scripts SQL executáveis
 ```
 
@@ -49,5 +49,5 @@ banco-de-dados-I/
 
 - Uma pasta por aula, nomeada `aula-NN-tema`.
 - Scripts SQL numerados (`00-`, `01-`, ...) na ordem em que devem ser executados.
-- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/` ou, quando há versão corrigida, os arquivos como feitos na aula em `resolucao-original/`.
+- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/`, quando existirem.
 - Nenhuma senha ou dado de conexão é guardado no repositório.

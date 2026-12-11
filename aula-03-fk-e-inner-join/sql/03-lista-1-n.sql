@@ -2,15 +2,15 @@
 -- Lista de exercícios, Parte 1: relacionamento 1:N (um para muitos).
 -- Banco: aula_join_1n   (crie com 00-criar-bancos.sql e conecte-se a ele antes de executar)
 --
--- Mesma resolução de ../resolucao-original/exercicios_banco_de_dados_join.sql (exercícios 1 a 5),
--- com ponto e vírgula ao fim de cada comando. Pode ser executado inteiro e repetido.
+-- Mesma resolução de ../resolucao/exercicios_banco_de_dados_join.sql (Parte 1), em um banco só para ela.
+-- Pode ser executado inteiro e repetido.
 -- No pgAdmin, execute cada SELECT sozinho para ver o seu resultado.
 
 drop table if exists pedidos, clientes;
 drop table if exists livros, autores;
 drop table if exists disciplinas, professores;
 drop table if exists funcionarios, departamentos;
-drop table if exists posts, blogs;
+drop table if exists postagens, blogs;
 
 -- ---------------- EXERCÍCIO 01: clientes e pedidos ----------------
 create table clientes (id integer primary key, nome varchar(100) not null);
@@ -43,8 +43,8 @@ create table livros (
 );
 
 insert into autores values (1, 'Machado de Assis');
-insert into autores values (2, 'H.P Lovecraft');
-insert into autores values (3, 'Frank Hebert');
+insert into autores values (2, 'H. P. Lovecraft');
+insert into autores values (3, 'Frank Herbert');
 
 insert into livros values (1, 'Dom Casmurro', '1899-01-01', 1);
 insert into livros values (2, 'Memórias Póstumas de Brás Cubas', '1881-01-01', 1);
@@ -106,7 +106,7 @@ inner join departamentos on departamentos.id = funcionarios.departamento_id;
 -- ---------------- EXERCÍCIO 05: blogs e postagens ----------------
 create table blogs (id integer primary key, nome_blog varchar(50) not null);
 
-create table posts (
+create table postagens (
     id integer primary key,
     nome_post varchar(100) not null,
     blog_id integer not null references blogs(id)
@@ -114,14 +114,14 @@ create table posts (
 
 insert into blogs values (1, 'Esportes');
 insert into blogs values (2, 'Ciências');
-insert into blogs values (3, 'Política');
+insert into blogs values (3, 'Tecnologia');
 
-insert into posts values (1, 'Verstappen vence GP da Itália', 1);
-insert into posts values (2, 'Cruzeiro elimina Atlético-MG', 1);
-insert into posts values (3, 'Medicamento para tetraplégicos é criado', 2);
-insert into posts values (4, 'Cientistas descobrem novo planeta habitável', 2);
-insert into posts values (5, 'Bolsonaro é condenado', 3);
-insert into posts values (6, 'Charlie Kirk é morto nos EUA', 3);
+insert into postagens values (1, 'Verstappen vence GP da Itália', 1);
+insert into postagens values (2, 'Cruzeiro elimina Atlético-MG', 1);
+insert into postagens values (3, 'Medicamento para tetraplégicos é criado', 2);
+insert into postagens values (4, 'Cientistas descobrem novo planeta habitável', 2);
+insert into postagens values (5, 'Linguagem de programação ganha nova versão', 3);
+insert into postagens values (6, 'Como escolher um notebook para estudar', 3);
 
-select posts.nome_post, blogs.nome_blog from posts
-inner join blogs on blogs.id = posts.blog_id;
+select postagens.nome_post, blogs.nome_blog from postagens
+inner join blogs on blogs.id = postagens.blog_id;

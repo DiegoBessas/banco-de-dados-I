@@ -4,13 +4,13 @@
 --
 -- Pode ser executado inteiro e repetido (as duas primeiras linhas apagam o que ficou de antes).
 
-drop table if exists funcionarios, departamento;
+drop table if exists funcionarios, departamentos;
 drop table if exists produtos, categorias;
 
 -- ---------------------------------------------------------------
 -- Exercício 1: cada funcionário pertence a um único departamento (1:N)
 -- ---------------------------------------------------------------
-create table departamento (
+create table departamentos (
     id integer primary key,
     nome varchar not null
 );
@@ -18,19 +18,19 @@ create table departamento (
 create table funcionarios (
     id integer primary key,
     nome varchar not null,
-    departamento_id integer not null references departamento (id)
+    departamento_id integer not null references departamentos (id)
 );
 
-insert into departamento values (1, 'Financeiro');
-insert into departamento values (2, 'Fiscal');
+insert into departamentos values (1, 'Financeiro');
+insert into departamentos values (2, 'Fiscal');
 
 insert into funcionarios values (1, 'Diego', 1);
 insert into funcionarios values (2, 'Saulo', 2);
 
 -- Exercício 2: nome do funcionário e nome do departamento
-select funcionarios.nome, departamento.nome
-from funcionarios inner join departamento
-on departamento.id = funcionarios.departamento_id;
+select funcionarios.nome, departamentos.nome
+from funcionarios inner join departamentos
+on departamentos.id = funcionarios.departamento_id;
 
 -- ---------------------------------------------------------------
 -- Exercício 3: cada produto está ligado a uma única categoria (1:N)

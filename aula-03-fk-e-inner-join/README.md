@@ -20,17 +20,18 @@ Terceira aula da disciplina de **Banco de Dados I**. Até aqui cada tabela era c
 aula-03-fk-e-inner-join/
 ├── README.md
 ├── material/
-│   ├── slides-aula-03-foreign-key.pdf          # slides da aula
+│   ├── slides-aula-03-foreign-key.pdf          # slides da aula (original, sem alterações)
+│   ├── errata-slides.md                        # trechos dos slides que não executam, com a correção
 │   └── lista-exercicios-relacionamentos.pdf    # lista de 15 exercícios (1:N, 1:1 e N:N)
 ├── diagrama/
 │   ├── modelo-er-exercicios-fk.png             # diagrama ER dos exercícios dos slides
 │   └── modelo-er-exercicios-fk.drawio          # arquivo editável (draw.io)
-├── resolucao-original/                         # arquivos exatamente como foram feitos na aula
-│   ├── aula_fk.sql                             # exemplos dos slides e exercícios 1 e 2
+├── resolucao/                                  # respostas da aula, já corrigidas
+│   ├── aula_fk.sql                             # exemplos dos slides e exercícios 1 a 4
 │   ├── exercicios-fk-e-inner-join.docx         # documento com os exercícios dos slides
-│   └── exercicios_banco_de_dados_join.sql      # resolução da lista de 15 exercícios
-└── sql/                                        # a mesma resolução em scripts executáveis
-    ├── 00-criar-bancos.sql                     # cria os 4 bancos da aula
+│   └── exercicios_banco_de_dados_join.sql      # lista de 15 exercícios, em um único banco
+└── sql/                                        # a mesma resolução em scripts por parte
+    ├── 00-criar-bancos.sql                     # cria os bancos da aula
     ├── 01-exemplos-dos-slides.sql              # 1:N, 1:1, N:N, chave composta, alias e cascata
     ├── 02-exercicios-fk.sql                    # exercícios dos slides (departamentos e produtos)
     ├── 03-lista-1-n.sql                        # lista, Parte 1: 1:N (5 exercícios)
@@ -38,7 +39,7 @@ aula-03-fk-e-inner-join/
     └── 05-lista-n-n.sql                        # lista, Parte 3: N:N (5 exercícios)
 ```
 
-A pasta `resolucao-original/` guarda os arquivos **sem nenhuma alteração**. A pasta `sql/` traz a **mesma resolução** em scripts numerados, que rodam do começo ao fim e podem ser repetidos. Os poucos ajustes necessários para isso (ponto e vírgula, uma chave estrangeira que apontava para a tabela errada, ids que faltavam e uma restrição `UNIQUE` que alterava o tipo de relacionamento) estão listados em [Observações sobre a resolução](#observações-sobre-a-resolução).
+A pasta `resolucao/` guarda as respostas no formato em que foram feitas na aula (um `.sql` com os exemplos e exercícios dos slides, outro com a lista de 15 exercícios e o documento Word), já corrigidas. A pasta `sql/` traz a **mesma resolução** dividida em scripts numerados, mais os exemplos dos slides. Todos rodam do começo ao fim e podem ser repetidos; as duas versões foram executadas e geram os mesmos dados. O que foi corrigido em relação às respostas originais está em [Correções aplicadas à resolução](#correções-aplicadas-à-resolução), e o que há de errado nos slides, em [`material/errata-slides.md`](material/errata-slides.md).
 
 ## Conceitos
 
@@ -186,7 +187,7 @@ Os quatro exercícios pedem para modelar no draw.io (o resultado está em [`diag
 
 ### Lista de exercícios de relacionamentos
 
-A lista tem 15 exercícios, cinco por tipo de relacionamento. Cada parte roda em um banco próprio, para que os nomes de tabela repetidos entre as partes (como `pedidos` e `professores`) não colidam.
+A lista tem 15 exercícios, cinco por tipo de relacionamento. Nos scripts de `sql/`, cada parte roda em um banco próprio; no arquivo de `resolucao/`, as três partes ficam no banco `aula_join`, cada uma em um *schema* (`parte_1_1n`, `parte_2_11` e `parte_3_nn`). Nos dois casos, os nomes de tabela repetidos entre as partes (como `pedidos` e `professores`) não colidem.
 
 #### Parte 1 — 1:N (`sql/03-lista-1-n.sql`, banco `aula_join_1n`)
 
@@ -206,10 +207,10 @@ A lista tem 15 exercícios, cinco por tipo de relacionamento. Cada parte roda em
 |---|---|
 | Dom Casmurro | Machado de Assis |
 | Memórias Póstumas de Brás Cubas | Machado de Assis |
-| Nas Montanhas da Loucura | H.P Lovecraft |
-| O Chamado de Cthulhu | H.P Lovecraft |
-| Duna | Frank Hebert |
-| O Messias de Duna | Frank Hebert |
+| Nas Montanhas da Loucura | H. P. Lovecraft |
+| O Chamado de Cthulhu | H. P. Lovecraft |
+| Duna | Frank Herbert |
+| O Messias de Duna | Frank Herbert |
 
 
 **3. Professores e disciplinas** — cada professor leciona várias disciplinas.
@@ -244,8 +245,8 @@ A lista tem 15 exercícios, cinco por tipo de relacionamento. Cada parte roda em
 | Esportes | Cruzeiro elimina Atlético-MG |
 | Ciências | Medicamento para tetraplégicos é criado |
 | Ciências | Cientistas descobrem novo planeta habitável |
-| Política | Bolsonaro é condenado |
-| Política | Charlie Kirk é morto nos EUA |
+| Tecnologia | Linguagem de programação ganha nova versão |
+| Tecnologia | Como escolher um notebook para estudar |
 
 
 #### Parte 2 — 1:1 (`sql/04-lista-1-1.sql`, banco `aula_join_11`)
@@ -294,7 +295,7 @@ Em todas as tabelas dependentes, a FK é `unique`.
 
 #### Parte 3 — N:N (`sql/05-lista-n-n.sql`, banco `aula_join_nn`)
 
-Cada exercício tem uma tabela de junção com duas FKs (nos exercícios 1, 2, 4 e 5 com chave primária composta).
+Cada exercício tem uma tabela de junção com duas FKs e chave primária composta, que impede o mesmo par de aparecer duas vezes.
 
 **1. Alunos e disciplinas** — tabela de junção `matriculas`.
 
@@ -318,12 +319,12 @@ Cada exercício tem uma tabela de junção com duas FKs (nos exercícios 1, 2, 4
 
 **3. Filmes e atores** — tabela de junção `elenco`.
 
-| filme | ator | num_atores |
-|---|---|---|
-| Uma Nova Esperança | Mark Hamill | 19.00 |
-| Uma Nova Esperança | Harrison Ford | 19.00 |
-| O Império Contra Ataca | Mark Hamill | 30.00 |
-| O Império Contra Ataca | Harrison Ford | 30.00 |
+| filme | ator |
+|---|---|
+| O Império Contra Ataca | Harrison Ford |
+| O Império Contra Ataca | Mark Hamill |
+| Uma Nova Esperança | Harrison Ford |
+| Uma Nova Esperança | Mark Hamill |
 
 
 **4. Produtos e pedidos** — tabela de junção `itens_pedido`, com a quantidade de cada item.
@@ -347,33 +348,29 @@ Cada exercício tem uma tabela de junção com duas FKs (nos exercícios 1, 2, 4
 | Professor C | Projeto Gamma |
 
 
-## Observações sobre a resolução
+## Correções aplicadas à resolução
 
-Os arquivos de `resolucao-original/` foram preservados como estavam. Ao executá-los comando a comando no PostgreSQL 16, os pontos abaixo apareceram; a coluna da direita diz o que os scripts de `sql/` fazem a respeito.
+Ao executar os arquivos originais comando a comando no PostgreSQL 16, os pontos abaixo apareceram. Todos foram corrigidos em `resolucao/` e em `sql/`.
 
-| # | Onde | O que foi encontrado | Nos scripts de `sql/` |
+| # | Onde | Problema | Correção |
 |---|---|---|---|
-| 1 | Todos os arquivos | Os comandos não terminam com `;`. Em um `.sql` com vários comandos executado de uma só vez, o PostgreSQL exige o ponto e vírgula para separá-los | `;` ao fim de cada comando |
-| 2 | `aula_fk.sql` e `.docx`, exercício 3 | `categoria_id` foi criada com `unique`, o que torna categorias/produtos uma relação **1:1** (a segunda linha com a mesma categoria é recusada: `produtos_categoria_id_key`). O enunciado ("cada produto está ligado a uma única categoria") descreve um **1:N**, como no exercício 1. O diagrama em `diagrama/` também desenha esta relação como 1:1, de forma coerente com o `unique` | `unique` retirado; dois produtos acrescentados para exibir o 1:N. O diagrama original não foi alterado |
-| 3 | Lista, Parte 2, exercício 4 | A FK `boletins.alunos_id` foi declarada como `references empresas (id)` em vez de `alunos (id)`. A consulta funciona porque a tabela `empresas` do exercício anterior tem, por coincidência, os ids 1 e 2; ao cadastrar o aluno 3 e seu boletim, o banco recusaria (`Key (alunos_id)=(3) is not present in table "empresas"`) | `references alunos (id)` |
-| 4 | Lista, Parte 3, exercícios 4 e 5 | Os `INSERT` não informam o `id`, mas a coluna é `integer primary key` (sem geração automática), então o banco recusa com `null value in column "id"`. Para gerar ids sozinho, bastaria declarar a coluna como `serial` (ou `generated always as identity`) | `id` informado em cada `INSERT` |
-| 5 | Lista, Parte 3, exercícios 4 e 5 | As tabelas `pedidos` e `professores` já existem na Parte 1 da lista, então o arquivo inteiro não roda em um único banco (`relation "pedidos" already exists`) | Uma parte por banco (`aula_join_1n`, `aula_join_11`, `aula_join_nn`) |
-| 6 | Lista, Parte 3, exercício 3 | `elenco` tem `id` próprio como chave primária (sem chave composta), então o mesmo ator pode ser ligado duas vezes ao mesmo filme; a coluna `num_atores` não faz parte do enunciado e repete o mesmo valor em todas as linhas do filme | Mantido como estava |
-| 7 | Vários exercícios | Os nomes divergem em alguns pontos do enunciado: `departamento` (singular) no exercício 1 dos slides e `departamentos` no diagrama; `passaporte`, `endereco_sede`, `func`, `carteira_trabalho`, `posts`, `alun0s` e `disciplin4s` (com zero e quatro no lugar das letras) | Mantidos, para que os scripts correspondam à resolução original |
-| 8 | Lista, Parte 1, exercício 2 | Nos dados de exemplo, `Frank Hebert` e `H.P Lovecraft` (grafias usuais: Frank Herbert e H. P. Lovecraft) | Mantidos como estavam |
+| 1 | Todos os arquivos | Os comandos não terminavam com `;`. Em um `.sql` com vários comandos executado de uma só vez, o PostgreSQL precisa do ponto e vírgula para separá-los | `;` ao fim de cada comando |
+| 2 | Exemplos da aula | Os dois comandos que mostram erros (pedido do cliente 3 e segundo documento do cliente 1) interrompiam o restante do script | Mantidos, **comentados**, com a mensagem de erro esperada |
+| 3 | Exercício 3 dos slides (categorias e produtos) | `categoria_id` foi criada com `unique`, o que tornava a relação **1:1**: a segunda linha com a mesma categoria era recusada (`produtos_categoria_id_key`). O enunciado ("cada produto está ligado a uma única categoria") descreve um **1:N**, como no exercício 1 | `unique` retirado; os produtos `playstation` e `mesa` foram acrescentados para mostrar duas linhas por categoria. No diagrama, a ponta de `produtos` passou do 1:1 (`‖`) para o 1:N (pé de galinha) |
+| 4 | Exercício 1 dos slides | A tabela se chamava `departamento` (singular), mas o enunciado e o diagrama usam `departamentos` | `departamentos`, também no `.docx` |
+| 5 | Lista, Parte 2, exercício 4 (aluno e boletim) | A FK `boletins.alunos_id` foi declarada como `references empresas (id)` em vez de `alunos (id)`. A consulta funcionava porque `empresas` tinha, por coincidência, os ids 1 e 2; ao cadastrar o aluno 3 e o boletim dele, o banco recusava (`Key (alunos_id)=(3) is not present in table "empresas"`) | `references alunos (id)` |
+| 6 | Lista, Parte 3, exercícios 4 e 5 | Os `INSERT` não informavam o `id`, mas a coluna é `integer primary key` (sem geração automática), então o banco recusava (`null value in column "id"`). Para gerar ids automaticamente, bastaria declarar a coluna como `serial` ou `generated always as identity` | `id` informado em cada `INSERT` |
+| 7 | Lista, Partes 1 e 3 | Tabelas com o mesmo nome em partes diferentes (`pedidos`, `professores`) impediam rodar o arquivo inteiro em um só banco (`relation "pedidos" already exists`). Por isso as tabelas do exercício 1 da Parte 3 tinham sido chamadas `alun0s` e `disciplin4s` (com zero e quatro no lugar das letras) | Cada parte em seu próprio *schema* (um banco só) ou em seu próprio banco (`sql/`); as tabelas voltaram a se chamar `alunos` e `disciplinas`, como no enunciado e nos slides |
+| 8 | Lista, nomes de tabelas | Divergências em relação ao enunciado: `passaporte`, `endereco_sede`, `func`, `carteira_trabalho` e `posts` | `passaportes`, `enderecos_sede`, `funcionarios`, `carteiras_trabalho` e `postagens`; as colunas de FK acompanharam (`funcionarios_id`). A coluna `alunos.nomes` virou `nome` e `atores.atores` virou `ator` |
+| 9 | Lista, Parte 3, exercício 3 (filmes e atores) | `elenco` tinha `id` próprio, o que permitia ligar o mesmo ator duas vezes ao mesmo filme, e uma coluna `num_atores` que não faz parte do enunciado e repetia o mesmo valor em todas as linhas do filme | Chave primária composta `(filmes_id, atores_id)` e coluna `num_atores` removida |
+| 10 | Lista, Parte 1 | Nos dados de exemplo, `Frank Hebert` e `H.P Lovecraft` | `Frank Herbert` e `H. P. Lovecraft` |
+| 11 | Lista, Parte 1, exercício 5 (blogs) | O blog "Política" tinha manchetes reais e controversas sobre pessoas públicas, o que não combina com um repositório público de estudos | Blog "Tecnologia", com as postagens `Linguagem de programação ganha nova versão` e `Como escolher um notebook para estudar` |
 
-## Observações sobre os slides
+## Slides: onde o código não executa
 
-Pontos dos slides que impedem a execução se o código for copiado literalmente:
+Os slides do professor foram mantidos como estão; os trechos que não executam no PostgreSQL (falta de `values`, aspas curvas, `nomefrom`, `clientes_id` no lugar de `alunos_id` e a observação sobre índices em FKs) estão na [errata](material/errata-slides.md), com a correção de cada um. Um ponto merece destaque: o slide 14 diz que "alguns SGBDs usam índices automáticos em FKs", e o **PostgreSQL não faz isso**. A consulta a `pg_indexes` mostra apenas o índice da chave primária de `pedidos`; quem cria índice para a coluna da FK é o `unique` (como no 1:1) ou um `create index` explícito.
 
-- **Exemplo 1:N:** o segundo e o terceiro `INSERT INTO pedidos` estão sem a palavra `values` (`insert into pedidos (2, '2025-08-02', 1)`), o que causa erro de sintaxe.
-- **Aspas tipográficas:** em alguns exemplos as aspas e apóstrofos são os curvos (`'Marcela’`, `‘MG12345678’`), gerados pelo editor de slides; o PostgreSQL aceita apenas a aspa simples reta (`'`).
-- **`INNER JOIN`:** nos dois exemplos aparece `clientes.nomefrom pedidos`, sem espaço antes do `from`.
-- **N:N:** na criação de `matriculas` (nas duas versões, com `id` próprio e com chave composta) a coluna é `clientes_id`, enquanto o diagrama, a consulta e a `primary key (alunos_id, disciplinas_id)` usam `alunos_id`. Do jeito que está, o `primary key (alunos_id, ...)` falha com `column "alunos_id" named in key does not exist`.
-- **Índices:** o slide de benefícios diz que "alguns SGBDs usam índices automáticos em FKs". No **PostgreSQL isto não acontece**: a consulta a `pg_indexes` mostra apenas o índice da chave primária de `pedidos`. Quem cria índice para a coluna da FK é o `unique` (como no 1:1) ou um `create index` explícito.
-- **Exemplo 1:1:** o slide marca como erro o segundo documento do mesmo cliente, o que de fato acontece por causa do `unique`. Em `01-exemplos-dos-slides.sql` há também um documento válido para a Marcela, para que o resultado mostre os dois clientes.
-
-Nos scripts de `sql/` estes pontos aparecem já corrigidos (`values`, aspas retas, espaços, `alunos_id`).
+Nos scripts de `sql/` os trechos dos slides já aparecem corrigidos. Em `01-exemplos-dos-slides.sql` há também um documento válido para a Marcela, para que o resultado do 1:1 mostre os dois clientes.
 
 ## Como executar
 
@@ -381,7 +378,7 @@ Nos scripts de `sql/` estes pontos aparecem já corrigidos (`values`, aspas reta
 
 1. Conecte-se ao servidor e abra a **Query Tool** no banco `postgres`.
 2. Execute **um comando por vez** de `00-criar-bancos.sql` (selecione a linha e pressione F5). O `CREATE DATABASE` não pode ser enviado junto com outros comandos.
-3. Abra a Query Tool no banco indicado no cabeçalho de cada script (`aula_fk` para os scripts `01` e `02`, `aula_join_1n` para o `03`, `aula_join_11` para o `04` e `aula_join_nn` para o `05`), cole o conteúdo do script e execute tudo (F5). O pgAdmin mostra no painel de resultados apenas a **última** consulta; para ver as outras, selecione cada `select` e execute-o sozinho.
+3. Abra a Query Tool no banco indicado no cabeçalho de cada script (`aula_fk` para os scripts `01` e `02` e para `resolucao/aula_fk.sql`, `aula_join_1n` para o `03`, `aula_join_11` para o `04`, `aula_join_nn` para o `05` e `aula_join` para `resolucao/exercicios_banco_de_dados_join.sql`), cole o conteúdo do script e execute tudo (F5). O pgAdmin mostra no painel de resultados apenas a **última** consulta; para ver as outras, selecione cada `select` e execute-o sozinho.
 
 ### psql
 
@@ -392,9 +389,13 @@ psql -U postgres -d aula_fk       -f sql/02-exercicios-fk.sql
 psql -U postgres -d aula_join_1n  -f sql/03-lista-1-n.sql
 psql -U postgres -d aula_join_11  -f sql/04-lista-1-1.sql
 psql -U postgres -d aula_join_nn  -f sql/05-lista-n-n.sql
+
+# ou, como foram feitos na aula:
+psql -U postgres -d aula_fk       -f resolucao/aula_fk.sql
+psql -U postgres -d aula_join     -f resolucao/exercicios_banco_de_dados_join.sql
 ```
 
-Os scripts `01` a `05` começam com `drop table if exists`, então podem ser executados de novo sem erro. Os comandos que os slides marcam como erro (violação de FK, de `unique` e de chave composta) estão **comentados** nos scripts, porque um erro interrompe tudo o que foi enviado junto; para vê-los, copie o comando e execute-o sozinho.
+Os scripts de `sql/` e de `resolucao/` começam com `drop table if exists` (ou `drop schema`), então podem ser executados de novo sem erro. Os comandos que os slides marcam como erro (violação de FK, de `unique` e de chave composta) estão **comentados** nos scripts, porque um erro interrompe tudo o que foi enviado junto; para vê-los, copie o comando e execute-o sozinho.
 
 ## Referências
 

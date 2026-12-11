@@ -2,40 +2,38 @@
 -- Lista de exercícios, Parte 3: relacionamento N:N (muitos para muitos).
 -- Banco: aula_join_nn   (crie com 00-criar-bancos.sql e conecte-se a ele antes de executar)
 --
--- Mesma resolução de ../resolucao-original/exercicios_banco_de_dados_join.sql (Parte 3).
--- Mudanças: ponto e vírgula ao fim dos comandos e, nos exercícios 4 e 5, o "id" de cada
--- registro passa a ser informado (a coluna id é "integer primary key", sem valor automático;
--- os inserts originais não a preenchiam e eram recusados com "null value in column id").
--- Pode ser executado inteiro e repetido.
+-- Mesma resolução de ../resolucao/exercicios_banco_de_dados_join.sql (Parte 3), em um banco só para ela.
+-- Nos exercícios 4 e 5 o "id" de cada registro é informado, porque a coluna é "integer primary key"
+-- (sem valor automático). Pode ser executado inteiro e repetido.
 
-drop table if exists matriculas, alun0s, disciplin4s;
+drop table if exists matriculas, alunos, disciplinas;
 drop table if exists consultas, medicos, pacientes;
 drop table if exists elenco, filmes, atores;
 drop table if exists itens_pedido, pedidos, produtos;
 drop table if exists participacoes, professores, projetos;
 
 -- ---------------- EXERCÍCIO 01: alunos e disciplinas ----------------
-create table alun0s (id integer primary key, aluno varchar(100) not null);
-create table disciplin4s (id integer primary key, disciplina varchar(50) not null);
+create table alunos (id integer primary key, aluno varchar(100) not null);
+create table disciplinas (id integer primary key, disciplina varchar(50) not null);
 create table matriculas (
     data date,
-    alun0s_id integer not null references alun0s(id),
-    disciplin4s_id integer not null references disciplin4s(id),
-    primary key (alun0s_id, disciplin4s_id)
+    alunos_id integer not null references alunos(id),
+    disciplinas_id integer not null references disciplinas(id),
+    primary key (alunos_id, disciplinas_id)
 );
 
-insert into alun0s values (1, 'Diego');
-insert into alun0s values (2, 'Silva');
-insert into disciplin4s values (1, 'Banco de Dados');
-insert into disciplin4s values (2, 'Sistemas Operacionais');
+insert into alunos values (1, 'Diego');
+insert into alunos values (2, 'Silva');
+insert into disciplinas values (1, 'Banco de Dados');
+insert into disciplinas values (2, 'Sistemas Operacionais');
 insert into matriculas values ('2025-08-01', 1, 1);
 insert into matriculas values ('2025-08-01', 1, 2);
 insert into matriculas values ('2025-08-01', 2, 1);
 insert into matriculas values ('2025-08-01', 2, 2);
 
-select alun0s.aluno, disciplin4s.disciplina, matriculas.data from matriculas
-inner join alun0s on matriculas.alun0s_id = alun0s.id
-inner join disciplin4s on matriculas.disciplin4s_id = disciplin4s.id;
+select alunos.aluno, disciplinas.disciplina, matriculas.data from matriculas
+inner join alunos on matriculas.alunos_id = alunos.id
+inner join disciplinas on matriculas.disciplinas_id = disciplinas.id;
 
 -- ---------------- EXERCÍCIO 02: médicos e pacientes ----------------
 create table medicos (id integer primary key, medico varchar(100) not null);
@@ -62,24 +60,23 @@ inner join pacientes on consultas.pacientes_id = pacientes.id;
 
 -- ---------------- EXERCÍCIO 03: filmes e atores ----------------
 create table filmes (id integer primary key, filme varchar(100) not null);
-create table atores (id integer primary key, atores varchar(100) not null);
+create table atores (id integer primary key, ator varchar(100) not null);
 create table elenco (
-    id integer primary key,
-    num_atores numeric(10,2),
     filmes_id integer not null references filmes(id),
-    atores_id integer not null references atores(id)
+    atores_id integer not null references atores(id),
+    primary key (filmes_id, atores_id)
 );
 
 insert into filmes values (1, 'Uma Nova Esperança');
 insert into filmes values (2, 'O Império Contra Ataca');
 insert into atores values (1, 'Mark Hamill');
 insert into atores values (2, 'Harrison Ford');
-insert into elenco values (1, 19.00, 1, 1);
-insert into elenco values (2, 19.00, 1, 2);
-insert into elenco values (3, 30.00, 2, 1);
-insert into elenco values (4, 30.00, 2, 2);
+insert into elenco values (1, 1);
+insert into elenco values (1, 2);
+insert into elenco values (2, 1);
+insert into elenco values (2, 2);
 
-select filmes.filme, atores.atores, elenco.num_atores from elenco
+select filmes.filme, atores.ator from elenco
 inner join filmes on elenco.filmes_id = filmes.id
 inner join atores on elenco.atores_id = atores.id;
 
