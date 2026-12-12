@@ -1,7 +1,7 @@
 -- Aula 05 - Funções agregadas: lista de exercícios com a tabela "vendas" (10 consultas).
 -- Banco: aula_vendas   (crie com 00-criar-bancos.sql e conecte-se a ele antes de executar)
 --
--- Mesma resolução de ../resolucao-original/exercicios_funcoes_agregadas.sql: o CREATE TABLE, os INSERTs e as 10
+-- Mesma resolução de ../resolucao/exercicios_funcoes_agregadas.sql: o CREATE TABLE, os INSERTs e as 10
 -- consultas são os do arquivo original, sem alteração. Acrescentados apenas o "drop table" do início (para poder
 -- executar de novo) e o enunciado de cada exercício, em comentário. Os gráficos citados nos enunciados
 -- são feitos à parte, a partir do resultado das consultas.

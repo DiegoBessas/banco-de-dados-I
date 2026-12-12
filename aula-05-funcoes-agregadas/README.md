@@ -24,9 +24,9 @@ aula-05-funcoes-agregadas/
 │   ├── errata-slides.md                        # exemplos dos slides que não executam, com a correção
 │   └── exercicios-funcoes-agregadas.docx       # enunciado, dados e consultas dos 10 exercícios
 ├── diagrama/
-│   ├── modelo-er-vendas-online.drawio          # diagrama ER da atividade (arquivo editável, como entregue)
+│   ├── modelo-er-vendas-online.drawio          # diagrama ER da atividade (arquivo editável, corrigido)
 │   └── modelo-er-vendas-online.png             # imagem gerada a partir do .drawio
-├── resolucao-original/                         # arquivos exatamente como foram feitos na aula
+├── resolucao/                                  # resolução da aula, com as correções listadas abaixo
 │   ├── sistema_vendas_online.sql               # atividade: tabelas, dados e consultas
 │   └── exercicios_funcoes_agregadas.sql        # lista de 10 exercícios
 └── sql/                                        # a mesma resolução em scripts executáveis
@@ -38,7 +38,7 @@ aula-05-funcoes-agregadas/
     └── 05-exercicios-funcoes-agregadas.sql     # lista de 10 exercícios
 ```
 
-A pasta `resolucao-original/` guarda os arquivos **sem nenhuma alteração** (apenas com nomes sem acentos e em minúsculas). A pasta `sql/` traz a **mesma resolução** em scripts numerados que rodam do começo ao fim e podem ser repetidos; as poucas diferenças estão em [Observações sobre a resolução](#observações-sobre-a-resolução). O `01-exemplos-dos-slides.sql` é complementar: executa os exemplos dos slides, que citam tabelas sem mostrar os dados. O `docx` é o enunciado dos 10 exercícios, com os dados de exemplo e a consulta de cada um.
+A pasta `resolucao/` tem os arquivos feitos na aula, **já corrigidos**: os erros que impediam a execução e as inconsistências nos dados e no diagrama foram ajustados e estão listados em [Correções aplicadas](#correções-aplicadas). A pasta `sql/` traz o mesmo conteúdo dividido em scripts numerados, um por entrega da atividade, que rodam do começo ao fim e podem ser repetidos. O `01-exemplos-dos-slides.sql` é complementar: executa os exemplos dos slides, que citam tabelas sem mostrar os dados. O `docx` é o enunciado dos 10 exercícios, com os dados de exemplo e a consulta de cada um.
 
 ## Conceitos
 
@@ -58,7 +58,11 @@ insert into alunos (nome, email, curso) values ('Maria', 'maria@email.com', 'Eng
 insert into alunos (nome, email, curso) values ('João',  'joao@email.com',  'Engenharia de Software');   -- id 2, gerado
 ```
 
-**Cuidado:** se o `INSERT` informar o `id` à mão (como nos dados da atividade), a sequência **não é atualizada** e continua em 1. O próximo `INSERT` sem `id` tentaria usar o valor 1 e falharia com `duplicate key value violates unique constraint`. Para corrigir, ajusta-se a sequência ao maior id existente com `setval` (ver `sql/03-vendas-online-dados.sql`).
+**Cuidado:** se o `INSERT` informar o `id` à mão (como estava nos dados originais da atividade), a sequência **não é atualizada** e continua em 1. O próximo `INSERT` sem `id` tentaria usar o valor 1 e falharia com `duplicate key value violates unique constraint`. Duas saídas: **não informar o `id`** (como fazem os dados da atividade, já corrigidos) ou, se o id precisou ser informado, ajustar a sequência ao maior id existente com `setval`:
+
+```sql
+select setval(pg_get_serial_sequence('alunos', 'id'), (select max(id) from alunos));
+```
 
 ### Funções agregadas
 
@@ -159,31 +163,31 @@ O projeto pede quatro entregas: o diagrama ER, o script de criação das tabelas
 
 **2. Tabelas** (`sql/02-vendas-online-tabelas.sql`, banco `vendas_online`): `clientes`, `categorias`, `produtos`, `pedidos` e `itens_pedido`, todas com `id serial primary key`. `produtos` referencia `categorias`, `pedidos` referencia `clientes` e `itens_pedido` referencia `pedidos` e `produtos` (relações 1:N, como na Aula 03).
 
-**3. Dados** (`sql/03-vendas-online-dados.sql`): 5 clientes, 5 categorias de calçados, 10 produtos, 6 pedidos e 11 itens de pedido.
+**3. Dados** (`sql/03-vendas-online-dados.sql`): 5 clientes, 5 categorias de calçados, 10 produtos, 5 pedidos (como pede a atividade, cada um com pelo menos 2 itens) e 11 itens de pedido. O `id` de cada tabela é gerado pelo `SERIAL`, e o `valor_total` de cada pedido é a soma dos seus itens.
 
-**4. Consultas** (`sql/04-vendas-online-consultas.sql`). Quando a consulta não tem `ORDER BY`, a ordem das linhas não é garantida pelo banco e pode aparecer diferente da mostrada aqui.
+**4. Consultas** (`sql/04-vendas-online-consultas.sql`). Quando a consulta não tem `ORDER BY` completo, a ordem de linhas empatadas não é garantida pelo banco.
 
-**Consulta 1 — Quantos pedidos cada cliente já fez?** (`LEFT JOIN` + `COUNT(p.id)`: o `LEFT JOIN` mantém no resultado até um cliente sem pedidos, com contagem 0; aqui todos têm pelo menos um)
+**Consulta 1 — Quantos pedidos cada cliente já fez?** (`LEFT JOIN` + `COUNT(p.id)`: o `LEFT JOIN` mantém no resultado até um cliente sem pedidos, com contagem 0; nestes dados todos têm um pedido)
 
 | clientes | total_pedidos |
 |---|---|
-| Felipe Lima | 2 |
 | Ana Souza | 1 |
-| Maria Oliveira | 1 |
-| João Silva | 1 |
 | Carlos Pereira | 1 |
+| Felipe Lima | 1 |
+| João Silva | 1 |
+| Maria Oliveira | 1 |
 
 **Consulta 2 — Qual o valor total gasto por cada cliente?** (`SUM(pedidos.valor_total)`)
 
 | cliente | total_gasto |
 |---|---|
-| Felipe Lima | 2200.00 |
-| João Silva | 2200.00 |
-| Maria Oliveira | 1600.00 |
-| Ana Souza | 1300.00 |
-| Carlos Pereira | 800.00 |
+| Maria Oliveira | 1250.00 |
+| João Silva | 1100.00 |
+| Ana Souza | 1070.00 |
+| Carlos Pereira | 830.00 |
+| Felipe Lima | 370.00 |
 
-**Consulta 3 — Qual o produto mais vendido em quantidade?** (`SUM(itens_pedido.quantidade)`, `ORDER BY ... DESC` e `LIMIT 1`). Dois produtos empatam com 2 unidades; o desempate por nome faz a resposta ser sempre a mesma:
+**Consulta 3 — Qual o produto mais vendido em quantidade?** (`SUM(itens_pedido.quantidade)`, `ORDER BY ... DESC` e `LIMIT 1`). Dois produtos empatam com 2 unidades; o desempate por nome no `ORDER BY` faz a resposta ser sempre a mesma:
 
 | produto | total_vendido |
 |---|---|
@@ -200,11 +204,11 @@ Alternativa que mostra todos os empatados na primeira posição (`FETCH FIRST 1 
 
 | cliente | media_pedidos |
 |---|---|
-| João Silva | 2200.00 |
-| Maria Oliveira | 1600.00 |
-| Ana Souza | 1300.00 |
-| Felipe Lima | 1100.00 |
-| Carlos Pereira | 800.00 |
+| Maria Oliveira | 1250.00 |
+| João Silva | 1100.00 |
+| Ana Souza | 1070.00 |
+| Carlos Pereira | 830.00 |
+| Felipe Lima | 370.00 |
 
 **Consulta 5 — Total de vendas por categoria de produto** (soma de `itens_pedido.valor_total`, ligando categorias, produtos e itens)
 
@@ -216,16 +220,15 @@ Alternativa que mostra todos os empatados na primeira posição (`FETCH FIRST 1 
 | Chinelos e Sandálias | 300.00 |
 | Calçados Casuais | 220.00 |
 
-**Consulta 6 — Quais clientes já gastaram mais de R$ 1000?** (`HAVING`; consulta acrescentada, ver observações)
+**Consulta 6 — Quais clientes já gastaram mais de R$ 1000?** (`HAVING`)
 
 | cliente | total_gasto |
 |---|---|
-| Felipe Lima | 2200.00 |
-| João Silva | 2200.00 |
-| Maria Oliveira | 1600.00 |
-| Ana Souza | 1300.00 |
+| Maria Oliveira | 1250.00 |
+| João Silva | 1100.00 |
+| Ana Souza | 1070.00 |
 
-O Carlos Pereira, com R$ 800,00, fica de fora do `HAVING`.
+Carlos Pereira (R$ 830,00) e Felipe Lima (R$ 370,00) ficam de fora do `HAVING`.
 
 ### Lista de exercícios com a tabela `vendas` (`sql/05-exercicios-funcoes-agregadas.sql`, banco `aula_vendas`)
 
@@ -321,45 +324,45 @@ O documento `material/exercicios-funcoes-agregadas.docx` traz uma tabela `vendas
 | 1 | 52300.00 |
 | 2 | 33800.00 |
 
-## Observações sobre a resolução
+## Correções aplicadas
 
-Os arquivos de `resolucao-original/` foram preservados como estavam. Ao executá-los no PostgreSQL 16, os pontos abaixo apareceram; a coluna da direita diz o que os scripts de `sql/` fazem a respeito.
+Ao executar a resolução original no PostgreSQL 16, apareceram os pontos abaixo. Todos foram corrigidos nos arquivos de `resolucao/` (e, portanto, em `sql/`).
 
-| # | Onde | O que foi encontrado | Nos scripts de `sql/` |
+| # | Onde | Problema encontrado | Correção |
 |---|---|---|---|
-| 1 | `sistema_vendas_online.sql`, dados | No `INSERT` de `pedidos` e no de `itens_pedido`, a primeira linha (pedido 6 e item 11) não termina com vírgula: `syntax error at or near "("`. Os dois comandos são recusados inteiros, e as tabelas `pedidos` e `itens_pedido` ficam **vazias** (as consultas 2 a 5 voltam sem linhas e a 1 mostra todos os clientes com 0 pedidos) | Vírgula acrescentada |
-| 2 | Todo o arquivo | Os comandos não terminam com `;` | `;` ao fim de cada comando |
-| 3 | `sistema_vendas_online.sql`, dados | Os ids foram informados à mão em tabelas `serial`, então as sequências ficam em 1: um `INSERT` sem `id` falharia com `duplicate key value violates unique constraint "clientes_pkey"` | `setval` ao final do script de dados |
-| 4 | Dados de `pedidos` e `itens_pedido` | O `valor_total` de cada pedido **não confere com a soma dos seus itens**: pedido 1: R$ 2.200,00 × R$ 1.100,00; pedido 2: R$ 1.600,00 × R$ 1.250,00; pedido 3: R$ 800,00 × R$ 830,00; pedido 4: R$ 1.300,00 × R$ 1.070,00; pedido 5: R$ 1.100,00 × R$ 370,00. As consultas 2, 4 e 6 usam `pedidos.valor_total` (soma de todos os pedidos: R$ 8.100,00); a consulta 5 usa `itens_pedido.valor_total` (soma de todos os itens: R$ 4.620,00). Por isso o total gasto pelos clientes e o total por categoria não fecham entre si | Dados mantidos como estavam; consulta de conferência acrescentada ao final do `04` (resultado mostrado abaixo) |
-| 5 | Dados de `pedidos` e `itens_pedido` | A atividade pede 5 pedidos com pelo menos 2 itens cada. Há 6 pedidos: o pedido 6 (cliente 5, R$ 1.100,00) não tem nenhum item, e o pedido 5 tem 3 itens | Mantidos como estavam |
-| 6 | Consulta 3 | Dois produtos empatam com 2 unidades vendidas (Chinelos Havaianas e Sandália Anabela). Com `LIMIT 1` e sem critério de desempate, o banco devolve qualquer um dos dois | Desempate por nome no `ORDER BY`; alternativa com `WITH TIES` |
-| 7 | Consultas | A consulta 6 (clientes que gastaram mais de R$ 1.000, com `HAVING`) pedida pela atividade não está no arquivo | Consulta 6 escrita no mesmo critério das consultas 2 e 4 |
-| 8 | Diagrama ER × tabelas | Ver a tabela abaixo | Diagrama mantido como entregue |
-| 9 | Lista de exercícios, exercício 7 | O enunciado pede "o menor preço unitário vendido", mas a consulta devolve o menor **e o maior** preço de cada categoria (o que combina com o gráfico sugerido, "min vs max por depto") | Mantido como estava |
-| 10 | Lista de exercícios | As 10 consultas rodam sem erro e são as mesmas do documento do professor | Sem alteração; só o enunciado foi acrescentado, em comentário |
+| 1 | `sistema_vendas_online.sql`, dados | No `INSERT` de `pedidos` e no de `itens_pedido`, a primeira linha (pedido 6 e item 11) não terminava com vírgula: `syntax error at or near "("`. Os dois comandos eram recusados inteiros, e as tabelas `pedidos` e `itens_pedido` ficavam **vazias** | Vírgulas corrigidas |
+| 2 | Todo o arquivo | Os comandos não terminavam com `;` | `;` ao fim de cada comando |
+| 3 | Dados | Os ids eram informados à mão em tabelas `serial`, então as sequências ficavam em 1: um `INSERT` sem `id` falhava com `duplicate key value violates unique constraint "clientes_pkey"` | Os `INSERT`s deixam de informar o `id`; o `SERIAL` o gera (1, 2, 3...) e a sequência fica certa. As linhas seguem a ordem dos ids usados nas chaves estrangeiras |
+| 4 | Dados de `pedidos` | O `valor_total` de cada pedido não conferia com a soma dos seus itens (pedido 1: R$ 2.200,00 × R$ 1.100,00; pedido 2: R$ 1.600,00 × R$ 1.250,00; pedido 3: R$ 800,00 × R$ 830,00; pedido 4: R$ 1.300,00 × R$ 1.070,00; pedido 5: R$ 1.100,00 × R$ 370,00). Por isso o total gasto pelos clientes (R$ 8.100,00) e o total por categoria (R$ 4.620,00) não fechavam | `valor_total` de cada pedido passou a ser a soma dos seus itens: R$ 1.100,00, R$ 1.250,00, R$ 830,00, R$ 1.070,00 e R$ 370,00. Os dois totais agora são R$ 4.620,00 |
+| 5 | Dados de `pedidos` | A atividade pede 5 pedidos com pelo menos 2 itens cada, e havia 6: o pedido 6 (cliente 5, R$ 1.100,00, mesma data do pedido 5) não tinha nenhum item | Pedido 6 removido. Os itens continuam os mesmos: pedidos 1 a 4 com 2 itens e pedido 5 com 3 |
+| 6 | Consulta 3 | Dois produtos empatam com 2 unidades vendidas (Chinelos Havaianas e Sandália Anabela). Com `LIMIT 1` e sem critério de desempate, o banco devolve qualquer um dos dois | Desempate por nome no `ORDER BY`; acrescentada uma versão com `FETCH FIRST 1 ROWS WITH TIES`, que mostra os dois |
+| 7 | Consultas | A consulta 6 (clientes que gastaram mais de R$ 1.000, com `HAVING`), pedida pela atividade, não estava no arquivo | Consulta 6 acrescentada |
+| 8 | Consultas | As consultas 1, 2, 4 e 5 ordenavam só pelo valor, e a ordem de quem empata não é garantida pelo banco | Desempate por nome acrescentado ao `ORDER BY` |
+| 9 | Tabela `produtos` | A coluna da categoria se chamava `categorias_id`, e a atividade pede `categoria_id` | Renomeada para `categoria_id`, como no enunciado e no diagrama |
+| 10 | Diagrama ER | Ver a tabela a seguir | Corrigido no `.drawio` e no `.png` |
 
-**Conferência do item 4** — `valor_total` do pedido × soma dos itens:
+Ao final de `04-vendas-online-consultas.sql` há uma **consulta de conferência**, que compara o `valor_total` de cada pedido com a soma dos itens (a coluna `diferenca` deve ser 0 em todas as linhas):
 
-| pedido | valor_total | soma_dos_itens |
+| pedido | valor_total | soma_dos_itens | diferenca | qtd_itens |
+|---|---|---|---|---|
+| 1 | 1100.00 | 1100.00 | 0.00 | 2 |
+| 2 | 1250.00 | 1250.00 | 0.00 | 2 |
+| 3 | 830.00 | 830.00 | 0.00 | 2 |
+| 4 | 1070.00 | 1070.00 | 0.00 | 2 |
+| 5 | 370.00 | 370.00 | 0.00 | 3 |
+
+**Diagrama ER** — o que mudou em `diagrama/modelo-er-vendas-online.drawio`:
+
+| Elemento | Antes | Agora |
 |---|---|---|
-| 1 | 2200.00 | 1100.00 |
-| 2 | 1600.00 | 1250.00 |
-| 3 | 800.00 | 830.00 |
-| 4 | 1300.00 | 1070.00 |
-| 5 | 1100.00 | 370.00 |
-| 6 | 1100.00 | 0 |
-
-**Diagrama ER × tabelas criadas** (o diagrama em `diagrama/` foi mantido como entregue):
-
-| Elemento | No diagrama | Nas tabelas |
-|---|---|---|
-| Tabela de clientes | `cliente` (singular) | `clientes` |
-| Tabela de categorias | `categoria_produtos` | `categorias` |
-| FK de `produtos` para categoria | `categoria_id` | `categorias_id` |
-| Coluna extra | `pedidos` tem `nome varchar` | `pedidos` não tem essa coluna (nem a atividade a pede) |
+| Tabela de clientes | `cliente` | `clientes` (igual à tabela criada e ao enunciado) |
+| Tabela de categorias | `categoria_produtos` | `categorias` (igual à tabela criada) |
+| Coluna extra | `pedidos` tinha `nome varchar`, que não existe na atividade nem nas tabelas | Removida |
 | Nome de coluna | `valor total` (com espaço) | `valor_total` |
-| Tipo | `preco numeic (10, 2)` (digitação) | `numeric (10,2)` |
-| Cardinalidade | `categoria_produtos` → `produtos`, `produtos` → `itens_pedido` e `pedidos` → `itens_pedido` aparecem com o símbolo de "muitos" **nas duas pontas** (N:N) | As três são relações 1:N: uma categoria tem vários produtos, e um produto (ou pedido) aparece em vários itens. Só `cliente` → `pedidos` está desenhada como 1:N |
+| Tipo | `preco numeic (10, 2)` | `preco numeric (10, 2)` |
+| Cardinalidade | `categorias` → `produtos`, `produtos` → `itens_pedido` e `pedidos` → `itens_pedido` tinham o símbolo de "muitos" **nas duas pontas** (N:N) | As três passaram a ser 1:N, como `clientes` → `pedidos` já era: o lado "um" fica na tabela de origem e o lado "muitos" na chave estrangeira |
+
+**Mantido como estava:** a lista de 10 exercícios (`exercicios_funcoes_agregadas.sql`) roda sem erro e as consultas são as mesmas do documento do professor. Um detalhe do enunciado: o exercício 7 pede "o menor preço unitário vendido", mas a consulta devolve o menor **e o maior** preço de cada categoria, o que combina com o gráfico sugerido no próprio documento ("min vs max por depto").
 
 ## Observações sobre os slides
 

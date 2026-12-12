@@ -2,12 +2,12 @@
 -- Entrega 2: script com a criação das tabelas.
 -- Banco: vendas_online   (crie com 00-criar-bancos.sql e conecte-se a ele antes de executar)
 --
--- Mesmas tabelas de ../resolucao-original/sistema_vendas_online.sql, com ponto e vírgula ao fim
--- de cada comando. O "drop table" do início permite executar de novo. O modelo está em ../diagrama/.
+-- Mesmo conteúdo da seção "Entrega 2" de ../resolucao/sistema_vendas_online.sql. O "drop table" do início
+-- permite executar de novo. O modelo está em ../diagrama/.
 
 drop table if exists itens_pedido, pedidos, produtos, categorias, clientes;
 
-create table clientes(
+create table clientes (
 	id serial primary key,
 	nome varchar (100) not null,
 	email varchar (100) not null,
@@ -22,7 +22,7 @@ create table categorias (
 create table produtos (
 	id serial primary key,
 	nome varchar (100) not null,
-	categorias_id integer not null references categorias (id),
+	categoria_id integer not null references categorias (id),
 	quantidade integer not null,
 	preco numeric (10,2) not null
 );

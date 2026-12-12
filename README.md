@@ -14,7 +14,7 @@ Disciplina cursada no **2º período**, com o professor **Saulo Morais**. Introd
 | [02](aula-02-dml/) | DML: inserir e consultar dados | `INSERT`, `SELECT`, `WHERE`, `LIKE` e `ORDER BY`; diagrama ER, banco `aula_dml` e lista de 13 exercícios |
 | [03](aula-03-fk-e-inner-join/) | Chave estrangeira (FK) e `INNER JOIN` | Relacionamentos 1:N, 1:1 e N:N, tabela de junção, chave primária composta, alias e ações em cascata; exercícios dos slides e lista de 15 exercícios |
 | [04](aula-04-delete-e-update/) | `DELETE` e `UPDATE` | Remover e alterar registros, `WHERE` como trava de segurança, boas práticas, `DELETE` com chave estrangeira; atividades dos slides e questões 6 a 10 da prova da 1ª etapa |
-| [05](aula-05-funcoes-agregadas/) | Funções agregadas, `GROUP BY` e `HAVING` | Tipo `SERIAL`, `COUNT`, `SUM`, `AVG`, `MIN` e `MAX`, agrupamento e filtro de grupos; atividade do sistema de vendas online (diagrama ER, tabelas, dados e 6 consultas) e lista de 10 exercícios |
+| [05](aula-05-funcoes-agregadas/) | Funções agregadas, `GROUP BY` e `HAVING` | Tipo `SERIAL`, `COUNT`, `SUM`, `AVG`, `MIN` e `MAX`, agrupamento e filtro de grupos; atividade do sistema de vendas online (diagrama ER, tabelas, dados e 6 consultas), com a resolução corrigida e lista de 10 exercícios |
 
 *A tabela é atualizada a cada aula adicionada ao repositório.*
 
@@ -48,7 +48,7 @@ banco-de-dados-I/
     ├── README.md
     ├── material/            # slides, lista de exercícios e errata dos slides
     ├── diagrama/            # diagrama ER (PNG e draw.io)
-    ├── resolucao-original/  # resolução como foi feita na aula
+    ├── resolucao/           # resolução da aula, corrigida
     └── sql/                 # scripts SQL executáveis
 ```
 
