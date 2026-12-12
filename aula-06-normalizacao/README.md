@@ -21,8 +21,8 @@ aula-06-normalizacao/
 ├── material/
 │   ├── slides-aula-06-normalizacao.pdf     # slides da aula (original, sem alterações)
 │   └── errata-slides.md                    # erros de digitação e pontos de modelagem dos slides
-├── resolucao-original/
-│   └── prova_etapa02.sql                   # respostas da prova da 2ª etapa, como foram feitas
+├── resolucao/
+│   └── prova_etapa02.sql                   # respostas da prova da 2ª etapa, com as correções listadas abaixo
 └── sql/
     ├── 00-criar-bancos.sql                 # cria os 2 bancos da aula
     ├── 01-exemplos-dos-slides.sql          # os 4 exemplos dos slides: tabela "antes" e tabelas "depois"
@@ -30,7 +30,7 @@ aula-06-normalizacao/
     └── 03-prova-etapa-02.sql               # a prova, em script executável
 ```
 
-Os slides desta aula não trazem código: as tabelas são imagens e a "resposta" de cada exemplo é um desenho de como as tabelas ficam. Por isso `01-exemplos-dos-slides.sql` transforma cada exemplo em tabelas reais, com os mesmos dados dos slides. **`02-exercicios-dos-slides.sql` é uma resolução de referência escrita para este repositório**, porque os slides só trazem os enunciados dos exercícios. A pasta `resolucao-original/` guarda o arquivo da prova **sem nenhuma alteração**, e `03-prova-etapa-02.sql` é o mesmo conteúdo em forma executável (as diferenças estão em [Observações sobre a resolução da prova](#observações-sobre-a-resolução-da-prova)).
+Os slides desta aula não trazem código: as tabelas são imagens e a "resposta" de cada exemplo é um desenho de como as tabelas ficam. Por isso `01-exemplos-dos-slides.sql` transforma cada exemplo em tabelas reais, com os mesmos dados dos slides. **`02-exercicios-dos-slides.sql` é uma resolução de referência escrita para este repositório**, porque os slides só trazem os enunciados dos exercícios. A pasta `resolucao/` tem o arquivo da prova **já corrigido** (as correções estão em [Correções aplicadas à prova](#correções-aplicadas-à-prova)), e `03-prova-etapa-02.sql` é o mesmo conteúdo com `drop table if exists` no início de cada exercício, para poder executar de novo.
 
 ## Conceitos
 
@@ -392,7 +392,7 @@ O arquivo de respostas não traz os enunciados; as descrições abaixo vêm do q
 
 Tabelas `autor` (5 autores) e `livro` (6 livros, com `autor_id` referenciando `autor`).
 
-**a)** `LEFT JOIN` filtrando `a.id = 1`: os livros do Machado de Assis.
+**a)** `INNER JOIN` filtrando `a.id = 1`: os livros do Machado de Assis.
 
 | titulo_livro | nome_autor |
 |---|---|
@@ -412,7 +412,7 @@ Tabelas `autor` (5 autores) e `livro` (6 livros, com `autor_id` referenciando `a
 
 ### Exercício 7 — produtos e categorias (funções agregadas)
 
-Tabelas `categoria` (5 categorias) e `produto` (10 produtos, 2 por categoria). Como as consultas não têm `ORDER BY`, as linhas abaixo estão em ordem alfabética (o banco não garante a ordem).
+Tabelas `categoria` (5 categorias) e `produto` (10 produtos, 2 por categoria, com `categoria_id` referenciando `categoria`). Como as consultas não têm `ORDER BY`, as linhas abaixo estão em ordem alfabética (o banco não garante a ordem).
 
 **a)** Quantidade de produtos por categoria (`count(p.id)` com `LEFT JOIN`: uma categoria sem produtos apareceria com 0):
 
@@ -424,15 +424,15 @@ Tabelas `categoria` (5 categorias) e `produto` (10 produtos, 2 por categoria). C
 | Móveis | 2 |
 | Roupas | 2 |
 
-**b)** Preço médio por categoria (`avg`):
+**b)** Preço médio por categoria (`avg`, arredondado com `round(..., 2)`):
 
 | nome_categoria | preco_medio |
 |---|---|
-| Alimentos | 16.2000000000000000 |
-| Eletrônicos | 3500.0000000000000000 |
-| Livros | 64.9000000000000000 |
-| Móveis | 1375.0000000000000000 |
-| Roupas | 89.9500000000000000 |
+| Alimentos | 16.20 |
+| Eletrônicos | 3500.00 |
+| Livros | 64.90 |
+| Móveis | 1375.00 |
+| Roupas | 89.95 |
 
 **c)** Soma dos preços por categoria (`sum`):
 
@@ -446,34 +446,55 @@ Tabelas `categoria` (5 categorias) e `produto` (10 produtos, 2 por categoria). C
 
 ### Exercício 9 — reajuste de salários (`UPDATE`)
 
-Tabela `funcionarios` com 10 funcionários. Os dois `UPDATE` aumentam o salário em 10% (`salario * 1.10`). No script, cada um roda dentro de `begin ... rollback`, para mostrar o efeito de cada um sozinho.
+Tabela `funcionarios` com 10 funcionários. Os dois `UPDATE` aumentam o salário em 10% (`salario * 1.10`). No arquivo, cada um roda dentro de `begin ... rollback`, para mostrar o efeito de cada um sozinho (ver as correções abaixo).
 
 **a)** Funcionários do departamento 3 (`where departamento_id = 3`): João Oliveira e Beatriz Santos.
 
 | id | nome | salario | departamento_id |
 |---|---|---|---|
-| 1 | João Oliveira | 3727.80 | 3 |
-| 2 | Beatriz Santos | 4259.20 | 3 |
+| 1 | Ana Souza | 3500.00 | 1 |
+| 2 | Carlos Pereira | 4200.50 | 2 |
+| 3 | Mariana Lima | 5100.00 | 1 |
+| 4 | João Oliveira | 3080.83 | 3 |
+| 5 | Fernanda Costa | 6000.00 | 2 |
+| 6 | Ricardo Mendes | 7500.00 | 4 |
+| 7 | Beatriz Santos | 3520.00 | 3 |
+| 8 | Paulo Henrique | 4500.00 | 1 |
+| 9 | Juliana Alves | 3900.00 | 2 |
+| 10 | Mateus Ferreira | 5200.00 | 4 |
 
 **b)** Funcionários com salário abaixo de 5000 (`where salario < 5000.00`): seis funcionários.
 
 | id | nome | salario | departamento_id |
 |---|---|---|---|
-| 1 | João Oliveira | 3727.80 | 3 |
-| 2 | Beatriz Santos | 4259.20 | 3 |
+| 1 | Ana Souza | 3850.00 | 1 |
+| 2 | Carlos Pereira | 4620.55 | 2 |
+| 3 | Mariana Lima | 5100.00 | 1 |
+| 4 | João Oliveira | 3080.83 | 3 |
+| 5 | Fernanda Costa | 6000.00 | 2 |
+| 6 | Ricardo Mendes | 7500.00 | 4 |
+| 7 | Beatriz Santos | 3520.00 | 3 |
+| 8 | Paulo Henrique | 4950.00 | 1 |
+| 9 | Juliana Alves | 4290.00 | 2 |
+| 10 | Mateus Ferreira | 5200.00 | 4 |
 
-## Observações sobre a resolução da prova
+## Correções aplicadas à prova
 
-O arquivo de `resolucao-original/` foi preservado como estava. Ao executá-lo no PostgreSQL 16, os pontos abaixo apareceram; a coluna da direita diz o que o script de `sql/` faz a respeito.
+Ao executar o arquivo original da prova no PostgreSQL 16, apareceram os pontos abaixo. Os que a tabela marca como corrigidos foram aplicados em `resolucao/prova_etapa02.sql` (e em `sql/03-prova-etapa-02.sql`).
 
-| # | Onde | O que foi encontrado | No script de `sql/` |
+| # | Onde | Problema encontrado | Correção |
 |---|---|---|---|
-| 1 | Todo o arquivo | Os comandos não terminam com `;` e os rótulos `a)`, `b)` e `c)` ficam na frente de comandos, mas não são SQL. Executado inteiro (`psql -f`, ou o script inteiro no pgAdmin), o arquivo falha logo no segundo `create table`: `syntax error at or near "create"`. Funciona apenas selecionando um comando de cada vez e sem os rótulos | `;` ao fim de cada comando e rótulos como comentário (`-- a)`) |
-| 2 | Exercício 6 a) | O `where a.id = 1` filtra uma coluna da tabela do `LEFT JOIN`. Com isso, as linhas sem autor (que o `LEFT JOIN` mantém, com `NULL`) são descartadas, e a consulta passa a se comportar como um `INNER JOIN`. O resultado está correto, porque todo livro tem autor | Mantido como estava. `INNER JOIN` (como na letra b) ou `where l.autor_id = 1` dariam o mesmo resultado |
-| 3 | Exercício 7, tabela `produto` | `categoria_id` é `integer` sem `references categoria (id)`, e `produto` é criada antes de `categoria`. Sem a chave estrangeira, o banco aceita um produto de categoria inexistente (testado: `categoria_id = 99` foi inserido). A mesma situação existe no exercício 9, em `funcionarios.departamento_id`, que não tem tabela de departamentos | Mantido como estava |
-| 4 | Exercício 7 b) | A média sai com 16 casas decimais (por exemplo, `16.2000000000000000`) | Mantido como estava. `round(avg(p.preco), 2)` limitaria as casas |
-| 5 | Exercício 9 | Se o `UPDATE` **a)** e o **b)** forem executados um depois do outro na mesma tabela, os funcionários do departamento 3 recebem os dois reajustes (depois do primeiro, o salário deles continua abaixo de 5000): João Oliveira vai de 2800,75 para 3388,91 e Beatriz Santos de 3200,00 para 3872,00 (21% de aumento, em vez de 10%) | Cada `UPDATE` roda em `begin ... rollback`, então o efeito de cada um aparece sozinho e a tabela volta ao estado inicial |
-| 6 | Exercício 9 | O salário de João Oliveira, 2800,75 × 1,10, dá 3080,825, e a coluna `numeric(12,2)` guarda 3080,83 (arredondado) | Sem alteração |
+| 1 | Todo o arquivo | Os comandos não terminavam com `;` e os rótulos `a)`, `b)` e `c)` ficavam na frente de comandos, mas não são SQL. Executado inteiro (`psql -f`, ou o script inteiro no pgAdmin), o arquivo falhava logo no segundo `create table`: `syntax error at or near "create"`. Só funcionava selecionando um comando de cada vez e sem os rótulos | `;` ao fim de cada comando e rótulos como comentário (`-- a)`) |
+| 2 | Exercício 6 a) | O `where a.id = 1` filtra uma coluna da tabela do `LEFT JOIN`. Com isso, as linhas sem autor (que o `LEFT JOIN` mantém, com `NULL`) são descartadas, e a consulta passa a se comportar como um `INNER JOIN`. O resultado estava certo, porque todo livro tem autor, mas o comando dizia uma coisa e fazia outra | `LEFT JOIN` trocado por `INNER JOIN`, como na letra b. O resultado é o mesmo |
+| 3 | Exercício 7, tabela `produto` | `categoria_id` era `integer` sem `references categoria (id)`, e `produto` era criada antes de `categoria`. Sem a chave estrangeira, o banco aceitava um produto de categoria inexistente (testado: `categoria_id = 99` foi inserido) | `categoria` passa a ser criada primeiro e `produto.categoria_id` ganha a chave estrangeira. Agora `categoria_id = 99` é recusado: `violates foreign key constraint "produto_categoria_id_fkey"` |
+| 4 | Exercício 7 b) | A média saía com 16 casas decimais (por exemplo, `16.2000000000000000`) | `round(avg(p.preco), 2)` |
+| 5 | Exercício 9 | Se o `UPDATE` **a)** e o **b)** fossem executados um depois do outro na mesma tabela, os funcionários do departamento 3 recebiam os dois reajustes (depois do primeiro, o salário deles continua abaixo de 5000): João Oliveira ia de 2800,75 para 3388,91 e Beatriz Santos de 3200,00 para 3872,00 (21% de aumento, em vez de 10%) | Cada `UPDATE` roda em `begin ... rollback`, então o efeito de cada um aparece sozinho e a tabela volta ao estado inicial. Um comentário no arquivo explica como aplicar de verdade (trocar `rollback` por `commit`) |
+
+**Mantido como estava:**
+
+- **Exercício 9, `funcionarios.departamento_id`:** é um `integer` sem tabela de departamentos, então não há chave estrangeira. Criar a tabela `departamentos` exigiria inventar nomes de departamento que a prova não traz; por isso não foi alterado.
+- **Exercício 9, arredondamento:** o salário de João Oliveira, 2800,75 × 1,10, dá 3080,825, e a coluna `numeric(12,2)` guarda 3080,83.
+- **Demais consultas:** o conteúdo dos exercícios 6 b), 7 a) e 7 c) e os dados de todas as tabelas são os do arquivo original.
 
 ## Como executar
 

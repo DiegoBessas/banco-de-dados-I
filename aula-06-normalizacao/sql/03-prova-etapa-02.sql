@@ -1,16 +1,11 @@
--- Aula 06 - Prova da 2ª etapa: exercícios 6, 7 e 9
+-- Aula 06 - Prova da 2ª etapa: exercícios 6, 7 e 9 (resolução corrigida)
 -- Banco: prova_etapa02   (crie com 00-criar-bancos.sql e conecte-se a ele antes de executar)
 --
--- Os enunciados da prova não vieram com o arquivo; os comentários abaixo descrevem o que cada consulta faz.
--- Mesmos comandos de ../resolucao-original/prova_etapa02.sql, sem alteração de conteúdo. Acrescentados apenas:
---   * ponto e vírgula ao fim de cada comando (sem ele, o "psql -f" e a execução do script inteiro no pgAdmin falham);
---   * os rótulos "a)", "b)" e "c)", que não são SQL, passam a comentário (-- a));
---   * "drop table if exists" no início de cada exercício, para poder executar de novo;
---   * no exercício 9, cada UPDATE roda dentro de begin ... rollback (ver o comentário lá).
--- No pgAdmin, execute cada SELECT sozinho para ver o seu resultado.
+-- Mesmo conteúdo de ../resolucao/prova_etapa02.sql, com "drop table if exists" no início de cada exercício
+-- para poder executar de novo. As correções feitas sobre o arquivo original estão no README da aula.
+-- Os enunciados da prova não vieram com o arquivo. No pgAdmin, execute cada SELECT sozinho para ver o resultado.
 
--- ===== EXERCÍCIO 06: livros e autores (relacionamento 1:N, JOIN) =====
-
+----------EXERCÍCIO 06----------
 drop table if exists livro, autor;
 create table autor(
 	id serial primary key,
@@ -36,22 +31,22 @@ insert into livro (titulo, autor_id) values
 ('Romanceiro da Inconfidência', 5);
 -- a)
 select l.titulo as titulo_livro,a.nome as nome_autor from livro l
-left join autor a on l.autor_id = a.id where a.id = 1;
+inner join autor a on l.autor_id = a.id where a.id = 1;
 -- b)
 select livro.titulo, autor.nome from livro inner join autor on autor.id = livro.autor_id;
+-------------------
 
--- ===== EXERCÍCIO 07: produtos e categorias (funções agregadas com LEFT JOIN e GROUP BY) =====
-
+----------EXERCÍCIO 07----------
 drop table if exists produto, categoria;
+create table categoria (
+	id serial primary key,
+	nome_categoria varchar (50)
+);
 create table produto(
 	id serial primary key,
 	nome varchar (100),
 	preco numeric (10,2),
-	categoria_id integer
-);
-create table categoria (
-	id serial primary key,
-	nome_categoria varchar (50)
+	categoria_id integer references categoria (id)
 );
 insert into categoria (nome_categoria) values
 ('Eletrônicos'),
@@ -76,7 +71,7 @@ from categoria c
 left join produto p on c.id = p.categoria_id
 group by c.nome_categoria;
 -- b)
-select c.nome_categoria, avg(p.preco) as preco_medio
+select c.nome_categoria, round(avg(p.preco), 2) as preco_medio
 from categoria c
 left join produto p on c.id = p.categoria_id
 group by c.nome_categoria;
@@ -85,13 +80,13 @@ select c.nome_categoria, sum(p.preco) as preco_total
 from categoria c
 left join produto p on c.id = p.categoria_id
 group by c.nome_categoria;
+---------------------------
 
--- ===== EXERCÍCIO 09: reajuste de salários (UPDATE) =====
---
--- Os dois UPDATEs são exercícios independentes. Se forem executados um depois do outro na mesma tabela,
--- os funcionários do departamento 3 recebem os DOIS reajustes (eles têm salário menor que 5000 depois do
--- primeiro). Por isso cada UPDATE aqui roda dentro de uma transação que é desfeita (rollback) no final:
--- o select mostra o efeito daquele UPDATE sozinho, e a tabela volta ao estado inicial.
+----------EXERCÍCIO 09----------
+-- Os dois UPDATEs são exercícios independentes. Executados um depois do outro na mesma tabela, os funcionários
+-- do departamento 3 recebem os DOIS reajustes (depois do primeiro, o salário deles continua abaixo de 5000).
+-- Por isso cada UPDATE roda dentro de begin ... rollback: o select mostra o efeito daquele UPDATE sozinho
+-- e a tabela volta ao estado inicial. Para aplicar um reajuste de verdade, troque o rollback por commit.
 
 drop table if exists funcionarios;
 create table funcionarios(
@@ -123,3 +118,4 @@ begin;
 update funcionarios set salario = salario * 1.10 where salario < 5000.00;
 select * from funcionarios order by id;
 rollback;
+---------------------------
