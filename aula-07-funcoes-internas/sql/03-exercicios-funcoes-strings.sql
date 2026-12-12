@@ -1,11 +1,9 @@
 -- Aula 07 - Funções internas: exercícios de funções de strings (slides 2)
 -- Banco: aula_funcoes_internas   (execute depois de 00-criar-bancos.sql)
 --
--- PARTE A (exercícios 1 a 5, strings soltas): consultas do arquivo original
---   ../resolucao-original/funcoes_matematicas_e_strings.sql, sem alteração de conteúdo, só com ponto e vírgula.
---   Em três delas o texto difere do enunciado ("exemplos" em vez de "exemplo" e "Meu" em vez de "meu"); a versão
---   exatamente como no enunciado vem logo abaixo de cada uma.
--- PARTE B (exercícios 1 a 6, tabela clientes): o arquivo original não tem esta parte. É uma RESOLUÇÃO DE REFERÊNCIA
+-- PARTE A (exercícios 1 a 5, strings soltas): consultas de ../resolucao/funcoes_matematicas_e_strings.sql
+--   (arquivo já corrigido: os textos são os do enunciado).
+-- PARTE B (exercícios 1 a 6, tabela clientes): o arquivo da aula não tem esta parte. É uma RESOLUÇÃO DE REFERÊNCIA
 --   escrita para este repositório, com clientes fictícios.
 -- No pgAdmin, execute cada SELECT sozinho para ver o seu resultado.
 
@@ -22,23 +20,20 @@ set search_path to strings;
 select length ('Banco de Dados');
 
 ----EXERCÍCIO 02---- "exemplo" em maiúsculas
-select upper ('exemplos');
-select upper ('exemplo');                                  -- como no enunciado
+select upper ('exemplo');
 
 ----EXERCÍCIO 03---- trocar "velho" por "novo" em "meu carro é velho"
-select replace ('Meu carro é velho', 'velho', 'novo');
-select replace ('meu carro é velho', 'velho', 'novo');      -- como no enunciado
+select replace ('meu carro é velho', 'velho', 'novo');
 
 ----EXERCÍCIO 04---- primeiros 5 caracteres de "PostgreSQL"
 select substring ('PostgreSQL', 1, 5);
 
 ----EXERCÍCIO 05---- remover os espaços extras de " exemplo "
-select trim (' exemplos ');
-select trim (' exemplo ');                                  -- como no enunciado
+select trim (' exemplo ');
 
 
 -- =====================================================================================
--- PARTE B - tabela clientes (RESOLUÇÃO DE REFERÊNCIA, não é do arquivo original)
+-- PARTE B - tabela clientes (RESOLUÇÃO DE REFERÊNCIA, não é da aula)
 -- =====================================================================================
 
 -- Enunciado

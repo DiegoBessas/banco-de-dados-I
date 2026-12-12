@@ -60,7 +60,7 @@ banco-de-dados-I/
 └── aula-07-funcoes-internas/
     ├── README.md
     ├── material/            # slides e errata dos slides
-    ├── resolucao-original/  # respostas feitas na aula, como foram feitas
+    ├── resolucao/           # respostas dos exercícios, corrigidas
     └── sql/                 # scripts SQL executáveis
 ```
 
@@ -74,5 +74,5 @@ banco-de-dados-I/
 
 - Uma pasta por aula, nomeada `aula-NN-tema`.
 - Scripts SQL numerados (`00-`, `01-`, ...) na ordem em que devem ser executados.
-- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/` (já corrigidas) ou em `resolucao-original/` (como foram feitas, com as observações no README da aula), quando existirem.
+- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/` (já corrigidas), quando existirem.
 - Nenhuma senha ou dado de conexão é guardado no repositório.

@@ -21,18 +21,18 @@ aula-07-funcoes-internas/
 ├── material/
 │   ├── slides-aula-07-funcoes-internas.pdf     # slides da aula (original, sem alterações)
 │   └── errata-slides.md                        # exemplos e enunciados dos slides que não executam, com a correção
-├── resolucao-original/
-│   └── funcoes_matematicas_e_strings.sql       # respostas feitas na aula, como foram feitas
+├── resolucao/
+│   └── funcoes_matematicas_e_strings.sql       # respostas dos exercícios de matemáticas e strings 1 a 5, corrigidas
 └── sql/
     ├── 00-criar-bancos.sql                     # cria o banco da aula
     ├── 01-exemplos-dos-slides.sql              # todos os exemplos dos slides, executáveis
-    ├── 02-exercicios-funcoes-matematicas.sql   # exercícios de funções matemáticas (respostas da aula)
-    ├── 03-exercicios-funcoes-strings.sql       # exercícios de strings (parte A: respostas da aula; parte B: referência)
+    ├── 02-exercicios-funcoes-matematicas.sql   # exercícios de funções matemáticas (resolução corrigida + complemento)
+    ├── 03-exercicios-funcoes-strings.sql       # exercícios de strings (parte A: resolução corrigida; parte B: referência)
     ├── 04-exercicios-funcoes-data-hora.sql     # exercícios de data e hora (resolução de referência)
     └── 05-exercicios-funcoes-condicionais.sql  # exercícios de condicionais (resolução de referência)
 ```
 
-O arquivo de respostas entregue cobre **os exercícios de funções matemáticas e os cinco primeiros exercícios de strings**. Os exercícios da tabela `clientes` (strings), de data e hora e de condicionais **não estavam nele**; para que a pasta cubra a aula inteira, os scripts `03` (parte B), `04` e `05` trazem uma **resolução de referência, escrita para este repositório**, com dados fictícios e marcada como tal no cabeçalho de cada arquivo. Os scripts `02` e `03` (parte A) trazem as consultas do arquivo original sem alteração de conteúdo. Tudo fica em um banco só (`aula_funcoes_internas`), com um schema para cada parte (`exemplos`, `matematicas`, `strings`, `datas` e `condicionais`), porque as tabelas `clientes`, `produtos` e `funcionarios` se repetem com colunas diferentes.
+O arquivo de respostas feito na aula cobre **os exercícios de funções matemáticas e os cinco primeiros exercícios de strings**. Os exercícios da tabela `clientes` (strings), de data e hora e de condicionais **não estavam nele**; para que a pasta cubra a aula inteira, os scripts `03` (parte B), `04` e `05` trazem uma **resolução de referência, escrita para este repositório**, com dados fictícios e marcada como tal no cabeçalho de cada arquivo. Os scripts `02` e `03` (parte A) trazem as mesmas consultas de `resolucao/`, que já está corrigida (ver [Correções aplicadas à resolução](#correções-aplicadas-à-resolução)). Tudo fica em um banco só (`aula_funcoes_internas`), com um schema para cada parte (`exemplos`, `matematicas`, `strings`, `datas` e `condicionais`), porque as tabelas `clientes`, `produtos` e `funcionarios` se repetem com colunas diferentes.
 
 ## Conceitos
 
@@ -142,41 +142,9 @@ Um uso típico do `NULLIF` é evitar a divisão por zero: `10 / nullif(0, 0)` vi
 
 ## Exercícios de funções matemáticas (`sql/02-exercicios-funcoes-matematicas.sql`)
 
-Tabela do enunciado: `produtos(id, nome, preco, desconto)`, com 5 produtos (dados gerados por IA, como o exercício pede). Respostas da aula, sem alteração de conteúdo.
+Tabela do enunciado: `produtos(id, nome, preco, desconto)`, com 5 produtos (dados gerados por IA, como o exercício pede). Consultas de `resolucao/`, na versão corrigida (com `nome`, `desconto` e `order by id`).
 
-**Exercício 2 — preço original, preço com desconto e preço final arredondado para cima (`CEIL`):**
-
-| preco | prec_desc | ceil |
-|---|---|---|
-| 2999.90 | 2989.90 | 2990 |
-| 2499.00 | 2494.00 | 2494 |
-| 1599.50 | 1584.50 | 1585 |
-| 289.90 | 281.90 | 282 |
-| 799.00 | 787.00 | 787 |
-
-**Exercício 3 — o mesmo, arredondado para baixo (`FLOOR`):**
-
-| preco | prec_desc | floor |
-|---|---|---|
-| 2999.90 | 2989.90 | 2989 |
-| 2499.00 | 2494.00 | 2494 |
-| 1599.50 | 1584.50 | 1584 |
-| 289.90 | 281.90 | 281 |
-| 799.00 | 787.00 | 787 |
-
-**Exercício 4 — preço com desconto arredondado para duas casas decimais (`ROUND`):**
-
-| prec_desc |
-|---|
-| 2989.90 |
-| 2494.00 |
-| 1584.50 |
-| 281.90 |
-| 787.00 |
-
-O resultado do exercício 4 é igual ao da coluna `prec_desc` dos anteriores; ver a observação 3 em [Observações sobre a resolução](#observações-sobre-a-resolução).
-
-**Complemento — as mesmas consultas com o nome do produto (`order by id`):**
+**Exercício 2 — preço original, desconto, preço com desconto e preço final arredondado para cima (`CEIL`):**
 
 | nome | preco | desconto | prec_desc | prec_ceil |
 |---|---|---|---|---|
@@ -185,6 +153,28 @@ O resultado do exercício 4 é igual ao da coluna `prec_desc` dos anteriores; ve
 | Monitor LG UltraWide 29" | 1599.50 | 15.00 | 1584.50 | 1585 |
 | Teclado Mecânico Redragon Kumara | 289.90 | 8.00 | 281.90 | 282 |
 | Cafeteira Expresso Philips | 799.00 | 12.00 | 787.00 | 787 |
+
+**Exercício 3 — preço original, desconto aplicado e valor final arredondado para baixo (`FLOOR`):**
+
+| nome | preco | desconto | prec_desc | prec_floor |
+|---|---|---|---|---|
+| Notebook Lenovo IdeaPad 3 | 2999.90 | 10.00 | 2989.90 | 2989 |
+| Smartphone Motorola Edge 40 | 2499.00 | 5.00 | 2494.00 | 2494 |
+| Monitor LG UltraWide 29" | 1599.50 | 15.00 | 1584.50 | 1584 |
+| Teclado Mecânico Redragon Kumara | 289.90 | 8.00 | 281.90 | 281 |
+| Cafeteira Expresso Philips | 799.00 | 12.00 | 787.00 | 787 |
+
+**Exercício 4 — preço com desconto arredondado para duas casas decimais (`ROUND`):**
+
+| nome | prec_desc |
+|---|---|
+| Notebook Lenovo IdeaPad 3 | 2989.90 |
+| Smartphone Motorola Edge 40 | 2494.00 |
+| Monitor LG UltraWide 29" | 1584.50 |
+| Teclado Mecânico Redragon Kumara | 281.90 |
+| Cafeteira Expresso Philips | 787.00 |
+
+Nos exercícios 2 a 4, `desconto` é tratado como valor em reais (`preco - desconto`), como na resolução da aula; por isso o `ROUND(..., 2)` do exercício 4 não muda o resultado (o valor já tem 2 casas decimais).
 
 **Complemento — se `desconto` for uma porcentagem** (`preco * (1 - desconto / 100)`):
 
@@ -200,17 +190,15 @@ Nessa leitura, `ROUND(..., 2)` é necessário: sem ele, o preço com desconto sa
 
 ## Exercícios de funções de strings (`sql/03-exercicios-funcoes-strings.sql`)
 
-### Parte A — strings soltas (respostas da aula)
+### Parte A — strings soltas (resolução corrigida)
 
 | Exercício | Enunciado | Consulta | Resultado |
 |---|---|---|---|
 | 1 | Comprimento de "Banco de Dados" | `select length ('Banco de Dados')` | 14 |
-| 2 | "exemplo" em maiúsculas | `select upper ('exemplos')` | EXEMPLOS |
-| 3 | Trocar "velho" por "novo" em "meu carro é velho" | `select replace ('Meu carro é velho', 'velho', 'novo')` | Meu carro é novo |
+| 2 | "exemplo" em maiúsculas | `select upper ('exemplo')` | EXEMPLO |
+| 3 | Trocar "velho" por "novo" em "meu carro é velho" | `select replace ('meu carro é velho', 'velho', 'novo')` | meu carro é novo |
 | 4 | Primeiros 5 caracteres de "PostgreSQL" | `select substring ('PostgreSQL', 1, 5)` | Postg |
-| 5 | Remover os espaços extras de " exemplo " | `select trim (' exemplos ')` | exemplos |
-
-Nos exercícios 2, 3 e 5, o texto usado na resposta difere do enunciado (`'exemplos'` em vez de `'exemplo'`, `'Meu'` em vez de `'meu'`); o script traz também as consultas com o texto exato do enunciado.
+| 5 | Remover os espaços extras de " exemplo " | `select trim (' exemplo ')` | exemplo |
 
 ### Parte B — tabela `clientes` (resolução de referência)
 
@@ -373,17 +361,17 @@ Cadastrando o endereço de dois funcionários (Saulo e Carla), a mesma consulta 
 | Ana | *(vazio)* | não possui endereço cadastrado |
 | Bruno | não possui endereço cadastrado | não possui endereço cadastrado |
 
-## Observações sobre a resolução
+## Correções aplicadas à resolução
 
-O arquivo de `resolucao-original/` foi preservado como estava. Ao executá-lo no PostgreSQL 16, os pontos abaixo apareceram; a coluna da direita diz o que os scripts de `sql/` fazem a respeito.
+A resolução feita na aula foi corrigida em `resolucao/funcoes_matematicas_e_strings.sql`. Ao executar a versão original no PostgreSQL 16, os pontos abaixo apareceram; a coluna da direita diz o que mudou. Os resultados numéricos das respostas não mudaram.
 
-| # | Onde | O que foi encontrado | Nos scripts de `sql/` |
+| # | Onde | O que foi encontrado | Correção aplicada |
 |---|---|---|---|
-| 1 | Todo o arquivo | O arquivo não cria a tabela `produtos` (o `CREATE TABLE` está só no slide). Executado sozinho, os 5 `INSERT` e as 3 consultas falham com `relation "produtos" does not exist` (8 comandos com erro, de 13). Com a tabela do slide criada antes, os 13 comandos rodam | `CREATE TABLE` do enunciado incluído no `02` |
-| 2 | Todo o arquivo | Os comandos não terminam com `;`. Isso funciona selecionando um comando por vez no pgAdmin, mas o arquivo inteiro não roda de uma vez | `;` ao fim de cada comando |
-| 3 | Exercícios 2 a 4 | Os resultados tratam `desconto` como valor em reais (`preco - desconto`). Os dados (5, 8, 10, 12 e 15) também combinam com porcentagem, e o enunciado não define qual é. Com `preco - desconto`, o `ROUND(..., 2)` do exercício 4 não tem efeito (o valor já tem 2 casas decimais) | Mantido como estava; acrescentada, como complemento, a leitura em porcentagem, em que o `ROUND` faz diferença |
-| 4 | Exercícios 2 a 4 | As consultas não mostram o nome do produto, então não dá para saber a qual produto cada linha se refere. O exercício 3 pede também "o desconto aplicado", que não aparece na consulta | Mantido como estava; acrescentadas, como complemento, as consultas com `nome` e `desconto` |
-| 5 | Strings, exercícios 2, 3 e 5 | Os textos usados diferem dos do enunciado: `'exemplos'` em vez de `'exemplo'` (exercícios 2 e 5) e `'Meu carro é velho'` em vez de `'meu carro é velho'` (exercício 3). Os resultados mudam só no texto, mas não correspondem ao que foi pedido | Mantidos como estavam; a versão com o texto do enunciado vem logo abaixo de cada uma |
+| 1 | Todo o arquivo | O arquivo não criava a tabela `produtos` (o `CREATE TABLE` está só no slide). Executado sozinho, os 5 `INSERT` e as 3 consultas falhavam com `relation "produtos" does not exist` (8 comandos com erro, de 13) | Incluídos `DROP TABLE IF EXISTS produtos` e o `CREATE TABLE` do enunciado no início do arquivo |
+| 2 | Todo o arquivo | Os comandos não terminavam com `;`. Isso funciona selecionando um comando por vez no pgAdmin, mas o arquivo inteiro não rodava de uma vez | `;` ao fim de cada comando |
+| 3 | Matemáticas, exercícios 2 a 4 | As consultas não mostravam o nome do produto, então não dava para saber a qual produto cada linha se referia. O exercício 3 pede também "o desconto aplicado", que não aparecia | Incluídas as colunas `nome` e `desconto`, `order by id` e nomes de coluna (`prec_ceil`, `prec_floor`) |
+| 4 | Strings, exercícios 2, 3 e 5 | Os textos usados diferiam dos do enunciado: `'exemplos'` em vez de `'exemplo'` (exercícios 2 e 5) e `'Meu carro é velho'` em vez de `'meu carro é velho'` (exercício 3) | Textos do enunciado |
+| 5 | Matemáticas, exercícios 2 a 4 | O enunciado não define se `desconto` é valor em reais ou porcentagem. Os resultados tratavam como reais (`preco - desconto`), e os dados (5, 8, 10, 12 e 15) também combinam com porcentagem | **Mantido** como valor em reais, e registrado em comentário no arquivo. A leitura em porcentagem (em que o `ROUND` faz diferença) está como complemento em `sql/02-exercicios-funcoes-matematicas.sql`; vale confirmar com o professor qual é a esperada |
 | 6 | Cobertura | O arquivo não tem as respostas dos exercícios da tabela `clientes` (strings), de data e hora e de condicionais | Resolução de referência escrita nos scripts `03` (parte B), `04` e `05`, marcada como tal |
 
 ## Como executar
