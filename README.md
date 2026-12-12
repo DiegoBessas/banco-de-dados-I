@@ -17,8 +17,9 @@ Disciplina cursada no **2º período**, com o professor **Saulo Morais**. Introd
 | [05](aula-05-funcoes-agregadas/) | Funções agregadas, `GROUP BY` e `HAVING` | Tipo `SERIAL`, `COUNT`, `SUM`, `AVG`, `MIN` e `MAX`, agrupamento e filtro de grupos; atividade do sistema de vendas online (diagrama ER, tabelas, dados e 6 consultas), com a resolução corrigida e lista de 10 exercícios |
 | [06](aula-06-normalizacao/) | Normalização (1FN, 2FN e 3FN) | Redundância e anomalias, dependências parciais e transitivas; 4 exemplos e 3 exercícios dos slides, e respostas dos exercícios 6, 7 e 9 da prova da 2ª etapa |
 | [07](aula-07-funcoes-internas/) | Funções internas | Funções matemáticas (`CEIL`, `FLOOR`, `ROUND`, `POWER`, `SQRT`), de strings, de data e hora (`AGE`, `EXTRACT`) e condicionais (`CASE`, `COALESCE`, `NULLIF`); exemplos e exercícios dos slides |
+| [08](aula-08-code-review/) | Code Review e `CASE WHEN` | Revisão de 20 consultas SQL (certo ou errado, justificativa e correção), 10 exercícios de `CASE WHEN` e respostas dos exercícios 7 a 15 da prova da 3ª etapa |
 
-*A tabela é atualizada a cada aula adicionada ao repositório.*
+As aulas 01 a 08 cobrem todo o material da disciplina. *A tabela é atualizada a cada aula adicionada ao repositório.*
 
 ## Estrutura
 
@@ -57,10 +58,15 @@ banco-de-dados-I/
 │   ├── material/            # slides e errata dos slides
 │   ├── resolucao/           # respostas da prova da 2ª etapa, corrigidas
 │   └── sql/                 # scripts SQL executáveis
-└── aula-07-funcoes-internas/
+├── aula-07-funcoes-internas/
+│   ├── README.md
+│   ├── material/            # slides e errata dos slides
+│   ├── resolucao/           # respostas dos exercícios, corrigidas
+│   └── sql/                 # scripts SQL executáveis
+└── aula-08-code-review/
     ├── README.md
-    ├── material/            # slides e errata dos slides
-    ├── resolucao/           # respostas dos exercícios, corrigidas
+    ├── material/            # enunciados e errata
+    ├── resolucao-original/  # respostas feitas na aula e na prova, como foram feitas
     └── sql/                 # scripts SQL executáveis
 ```
 
@@ -68,11 +74,11 @@ banco-de-dados-I/
 
 1. Instale o [PostgreSQL](https://www.postgresql.org/download/) (os scripts foram testados na versão 16) e, se quiser uma interface gráfica, o [pgAdmin](https://www.pgadmin.org/).
 2. Entre na pasta da aula e leia o `README.md` dela: ele traz a ordem de execução dos scripts, tanto pelo pgAdmin quanto pelo `psql`.
-3. Os scripts de cada aula criam bancos de teste próprios (por exemplo, `aula01`, `aula_ddl`, `aula_dml`, `aula_fk`, `aula_delete_update`, `vendas_online`, `aula_normalizacao` e `aula_funcoes_internas`), sem tocar em outros bancos do servidor.
+3. Os scripts de cada aula criam bancos de teste próprios (por exemplo, `aula01`, `aula_ddl`, `aula_dml`, `aula_fk`, `aula_delete_update`, `vendas_online`, `aula_normalizacao`, `aula_funcoes_internas` e `aula_code_review`), sem tocar em outros bancos do servidor.
 
 ## Convenções do repositório
 
 - Uma pasta por aula, nomeada `aula-NN-tema`.
 - Scripts SQL numerados (`00-`, `01-`, ...) na ordem em que devem ser executados.
-- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/` (já corrigidas), quando existirem.
+- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/` (já corrigidas) ou em `resolucao-original/` (como foram feitas, com as observações no README da aula), quando existirem.
 - Nenhuma senha ou dado de conexão é guardado no repositório.
