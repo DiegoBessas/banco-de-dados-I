@@ -14,6 +14,7 @@ Disciplina cursada no **2º período**, com o professor **Saulo Morais**. Introd
 | [02](aula-02-dml/) | DML: inserir e consultar dados | `INSERT`, `SELECT`, `WHERE`, `LIKE` e `ORDER BY`; diagrama ER, banco `aula_dml` e lista de 13 exercícios |
 | [03](aula-03-fk-e-inner-join/) | Chave estrangeira (FK) e `INNER JOIN` | Relacionamentos 1:N, 1:1 e N:N, tabela de junção, chave primária composta, alias e ações em cascata; exercícios dos slides e lista de 15 exercícios |
 | [04](aula-04-delete-e-update/) | `DELETE` e `UPDATE` | Remover e alterar registros, `WHERE` como trava de segurança, boas práticas, `DELETE` com chave estrangeira; atividades dos slides e questões 6 a 10 da prova da 1ª etapa |
+| [05](aula-05-funcoes-agregadas/) | Funções agregadas, `GROUP BY` e `HAVING` | Tipo `SERIAL`, `COUNT`, `SUM`, `AVG`, `MIN` e `MAX`, agrupamento e filtro de grupos; atividade do sistema de vendas online (diagrama ER, tabelas, dados e 6 consultas) e lista de 10 exercícios |
 
 *A tabela é atualizada a cada aula adicionada ao repositório.*
 
@@ -38,10 +39,16 @@ banco-de-dados-I/
 │   ├── diagrama/            # diagrama ER (PNG e draw.io)
 │   ├── resolucao/           # respostas dos exercícios (SQL e Word), corrigidas
 │   └── sql/                 # scripts SQL executáveis
-└── aula-04-delete-e-update/
+├── aula-04-delete-e-update/
+│   ├── README.md
+│   ├── material/            # slides e errata dos slides
+│   ├── resolucao/           # respostas da prova, com a questão 9 corrigida
+│   └── sql/                 # scripts SQL executáveis
+└── aula-05-funcoes-agregadas/
     ├── README.md
-    ├── material/            # slides e errata dos slides
-    ├── resolucao/           # respostas da prova, com a questão 9 corrigida
+    ├── material/            # slides, lista de exercícios e errata dos slides
+    ├── diagrama/            # diagrama ER (PNG e draw.io)
+    ├── resolucao-original/  # resolução como foi feita na aula
     └── sql/                 # scripts SQL executáveis
 ```
 
@@ -49,7 +56,7 @@ banco-de-dados-I/
 
 1. Instale o [PostgreSQL](https://www.postgresql.org/download/) (os scripts foram testados na versão 16) e, se quiser uma interface gráfica, o [pgAdmin](https://www.pgadmin.org/).
 2. Entre na pasta da aula e leia o `README.md` dela: ele traz a ordem de execução dos scripts, tanto pelo pgAdmin quanto pelo `psql`.
-3. Os scripts de cada aula criam bancos de teste próprios (por exemplo, `aula01`, `aula_ddl`, `aula_dml`, `aula_fk` e `aula_delete_update`), sem tocar em outros bancos do servidor.
+3. Os scripts de cada aula criam bancos de teste próprios (por exemplo, `aula01`, `aula_ddl`, `aula_dml`, `aula_fk`, `aula_delete_update` e `vendas_online`), sem tocar em outros bancos do servidor.
 
 ## Convenções do repositório
 
