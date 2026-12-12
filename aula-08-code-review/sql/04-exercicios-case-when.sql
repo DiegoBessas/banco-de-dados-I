@@ -1,8 +1,7 @@
 -- Aula 08 - Exercícios de CASE WHEN no PostgreSQL (10 exercícios: 5 fáceis e 5 intermediários)
 -- Banco: aula_code_review   (execute depois de 00-criar-bancos.sql)
 --
--- PARTE 1 (exercícios 1 a 5): as consultas do arquivo ../resolucao-original/exercicios_case_when_parte_1.sql, com ";"
---   ao fim. Onde o texto usado difere do enunciado, a versão exatamente como no enunciado vem logo abaixo.
+-- PARTE 1 (exercícios 1 a 5): as consultas de ../resolucao/exercicios_case_when_parte_1.sql (arquivo já corrigido).
 -- PARTE 2 (exercícios 6 a 10): o arquivo da aula não tem esta parte. É uma RESOLUÇÃO DE REFERÊNCIA escrita para este
 --   repositório, com as tabelas e os dados do enunciado.
 -- Tudo fica no schema "case_when". O script pode ser executado de novo: ele recria o schema.
@@ -41,12 +40,6 @@ CREATE TABLE clientes (nome TEXT, email TEXT);
 INSERT INTO clientes VALUES
 ('Ana', 'ana@email.com'), ('Carlos', NULL), ('João', 'joao@email.com');
 
-select nome, email,
-case when email is not null then 'Possui email'
-else 'Não possui email'
-end status_email from clientes;
-
--- Como no enunciado: 'Possui e-mail' e 'Sem e-mail'
 select nome, email,
 case when email is not null then 'Possui e-mail'
 else 'Sem e-mail'

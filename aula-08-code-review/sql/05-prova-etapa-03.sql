@@ -1,14 +1,11 @@
 -- Aula 08 - Prova da 3ª etapa: respostas dos exercícios 7 a 15, em script executável
 -- Banco: aula_code_review   (execute depois de 00-criar-bancos.sql)
 --
--- Fonte: ../resolucao-original/prova_etapa03.sql. Os enunciados da prova não vieram junto com o arquivo de respostas;
--- as descrições abaixo dizem o que cada resposta faz.
--- Diferenças em relação ao arquivo original (somente de execução):
---   * ";" ao fim de cada comando;
+-- Fonte: ../resolucao/prova_etapa03.sql (arquivo já corrigido). Os enunciados da prova não vieram junto com o arquivo
+-- de respostas; as descrições abaixo dizem o que cada resposta faz.
+-- Este script é o mesmo conteúdo, com duas diferenças de execução:
 --   * o schema "prova_etapa03" é recriado no início, para o script poder ser executado de novo;
---   * o endereço de e-mail do cliente dos exercícios 9 e 14 é fictício (o do arquivo original parece ser um endereço pessoal);
---   * a mensagem de erro do exercício 13 está em comentário e o comando que a provoca também (senão o script pararia);
---   * as consultas marcadas com "(conferência)" foram acrescentadas para mostrar o estado das tabelas.
+--   * a consulta marcada com "(conferência)" foi acrescentada para mostrar o estado da tabela pedidos.
 -- No pgAdmin, execute cada SELECT sozinho para ver o seu resultado.
 
 drop schema if exists prova_etapa03 cascade;
