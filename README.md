@@ -35,38 +35,45 @@ banco-de-dados-I/
 │   ├── material/        # slides
 │   ├── diagrama/        # diagrama ER
 │   ├── resolucao/       # respostas dos exercícios (SQL e Word)
+│   ├── resolucao-original/  # arquivos como foram feitos na aula, antes das correções
 │   └── sql/             # scripts SQL executáveis
 ├── aula-03-fk-e-inner-join/
 │   ├── README.md
 │   ├── material/            # slides, lista de exercícios e errata dos slides
 │   ├── diagrama/            # diagrama ER (PNG e draw.io)
 │   ├── resolucao/           # respostas dos exercícios (SQL e Word), corrigidas
+│   ├── resolucao-original/  # arquivos como foram feitos na aula, antes das correções
 │   └── sql/                 # scripts SQL executáveis
 ├── aula-04-delete-e-update/
 │   ├── README.md
 │   ├── material/            # slides e errata dos slides
 │   ├── resolucao/           # respostas da prova, com a questão 9 corrigida
+│   ├── resolucao-original/  # arquivos como foram feitos na aula, antes das correções
 │   └── sql/                 # scripts SQL executáveis
 ├── aula-05-funcoes-agregadas/
 │   ├── README.md
 │   ├── material/            # slides, lista de exercícios e errata dos slides
 │   ├── diagrama/            # diagrama ER (PNG e draw.io)
 │   ├── resolucao/           # resolução da aula, corrigida
+│   ├── resolucao-original/  # arquivos como foram feitos na aula, antes das correções
 │   └── sql/                 # scripts SQL executáveis
 ├── aula-06-normalizacao/
 │   ├── README.md
 │   ├── material/            # slides e errata dos slides
 │   ├── resolucao/           # respostas da prova da 2ª etapa, corrigidas
+│   ├── resolucao-original/  # arquivos como foram feitos na aula, antes das correções
 │   └── sql/                 # scripts SQL executáveis
 ├── aula-07-funcoes-internas/
 │   ├── README.md
 │   ├── material/            # slides e errata dos slides
 │   ├── resolucao/           # respostas dos exercícios, corrigidas
+│   ├── resolucao-original/  # arquivos como foram feitos na aula, antes das correções
 │   └── sql/                 # scripts SQL executáveis
 └── aula-08-code-review/
     ├── README.md
     ├── material/            # enunciados e errata
     ├── resolucao/           # respostas dos exercícios e da prova, corrigidas
+    ├── resolucao-original/  # arquivos como foram feitos na aula, antes das correções
     └── sql/                 # scripts SQL executáveis
 ```
 
@@ -80,5 +87,5 @@ banco-de-dados-I/
 
 - Uma pasta por aula, nomeada `aula-NN-tema`.
 - Scripts SQL numerados (`00-`, `01-`, ...) na ordem em que devem ser executados.
-- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/` (já corrigidas), quando existirem.
+- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/` (já corrigidas). Quando houve correção, os arquivos originais, como foram feitos na aula, ficam preservados em `resolucao-original/`, para comparação.
 - Nenhuma senha ou dado de conexão é guardado no repositório.

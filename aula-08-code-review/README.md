@@ -26,6 +26,10 @@ aula-08-code-review/
 │   ├── atividade_code_review.sql                  # respostas do Code Review, corrigidas
 │   ├── exercicios_case_when_parte_1.sql           # respostas dos exercícios de CASE WHEN 1 a 5, corrigidas
 │   └── prova_etapa03.sql                          # respostas da prova da 3ª etapa (exercícios 7 a 15), corrigidas
+├── resolucao-original/                            # arquivos como foram feitos na aula, antes das correções
+│   ├── atividade_code_review.sql
+│   ├── exercicios_case_when_parte_1.sql
+│   └── prova_etapa03.sql
 └── sql/
     ├── 00-criar-bancos.sql                        # cria o banco da aula
     ├── 01-code-review-tabelas-e-dados.sql         # tabelas e dados do sistema de academia
@@ -34,6 +38,8 @@ aula-08-code-review/
     ├── 04-exercicios-case-when.sql                # CASE WHEN: parte 1 (respostas da aula) e parte 2 (referência)
     └── 05-prova-etapa-03.sql                      # a prova da 3ª etapa, em script executável
 ```
+
+A pasta `resolucao-original/` guarda, **sem alterações**, os arquivos exatamente como foram feitos na aula, e `resolucao/` guarda a versão **já corrigida**. O que mudou de uma para a outra está em [Correções aplicadas à resolução](#correções-aplicadas-à-resolução); para comparar, basta abrir o mesmo arquivo nas duas pastas.
 
 Os arquivos de `resolucao/` são as respostas do aluno **já corrigidas** (as correções estão em [Correções aplicadas à resolução](#correções-aplicadas-à-resolução)) e podem ser executados direto em um banco de testes: cada um recria as suas tabelas. A resposta de Code Review era um arquivo de **anotações** (as linhas começavam com `#1.`, `#2.`... e os comentários estavam entre aspas), que o PostgreSQL não executa; agora é um arquivo SQL com um comentário por item. Em `sql/`, `02` executa os 20 comandos do enunciado (para ver o que cada um devolve) e `03` é a resolução corrigida, com demonstrações dos erros. Os exercícios 6 a 10 de `CASE WHEN` **não estavam no arquivo de respostas**; a parte 2 de `04-exercicios-case-when.sql` é uma **resolução de referência escrita para este repositório**, com as tabelas e os dados do enunciado. Os enunciados da prova não vieram junto com as respostas, então as descrições da seção da prova dizem o que cada resposta faz. Tudo fica em um banco só (`aula_code_review`), com um schema para cada parte (`code_review`, `case_when` e `prova_etapa03`), porque tabelas como `alunos` e `clientes` se repetem com colunas diferentes.
 

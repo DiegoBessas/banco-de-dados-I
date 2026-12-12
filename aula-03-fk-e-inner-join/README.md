@@ -30,6 +30,10 @@ aula-03-fk-e-inner-join/
 │   ├── aula_fk.sql                             # exemplos dos slides e exercícios 1 a 4
 │   ├── exercicios-fk-e-inner-join.docx         # documento com os exercícios dos slides
 │   └── exercicios_banco_de_dados_join.sql      # lista de 15 exercícios, em um único banco
+├── resolucao-original/                         # arquivos como foram feitos na aula, antes das correções
+│   ├── aula_fk.sql
+│   ├── exercicios_banco_de_dados_join.sql
+│   └── exercicios-fk-e-inner-join.docx
 └── sql/                                        # a mesma resolução em scripts por parte
     ├── 00-criar-bancos.sql                     # cria os bancos da aula
     ├── 01-exemplos-dos-slides.sql              # 1:N, 1:1, N:N, chave composta, alias e cascata
@@ -38,6 +42,8 @@ aula-03-fk-e-inner-join/
     ├── 04-lista-1-1.sql                        # lista, Parte 2: 1:1 (5 exercícios)
     └── 05-lista-n-n.sql                        # lista, Parte 3: N:N (5 exercícios)
 ```
+
+A pasta `resolucao-original/` guarda, **sem alterações**, os arquivos exatamente como foram feitos na aula, e `resolucao/` guarda a versão **já corrigida**. O que mudou de uma para a outra está em [Correções aplicadas à resolução](#correções-aplicadas-à-resolução); para comparar, basta abrir o mesmo arquivo nas duas pastas.
 
 A pasta `resolucao/` guarda as respostas no formato em que foram feitas na aula (um `.sql` com os exemplos e exercícios dos slides, outro com a lista de 15 exercícios e o documento Word), já corrigidas. A pasta `sql/` traz a **mesma resolução** dividida em scripts numerados, mais os exemplos dos slides. Todos rodam do começo ao fim e podem ser repetidos; as duas versões foram executadas e geram os mesmos dados. O que foi corrigido em relação às respostas originais está em [Correções aplicadas à resolução](#correções-aplicadas-à-resolução), e o que há de errado nos slides, em [`material/errata-slides.md`](material/errata-slides.md).
 

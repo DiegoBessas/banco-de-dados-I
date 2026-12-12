@@ -26,6 +26,9 @@ aula-02-dml/
 ├── resolucao/                               # respostas dos exercícios, já corrigidas
 │   ├── aula_dml.sql                         # script com as respostas dos exercícios 2 a 13
 │   └── exercicios-ddl-e-dml.docx            # documento com enunciados e respostas
+├── resolucao-original/                      # arquivos como foram feitos na aula, antes das correções
+│   ├── aula_dml.sql
+│   └── exercicios-ddl-e-dml.docx
 └── sql/                                     # a mesma resolução dividida em scripts executáveis
     ├── 00-criar-banco.sql                   # exercício 2
     ├── 01-criar-tabelas.sql                 # exercício 3
@@ -33,6 +36,8 @@ aula-02-dml/
     ├── 03-consultas-exercicios.sql          # exercícios 9 a 13
     └── 04-exemplos-dos-slides.sql           # INSERT, SELECT, WHERE, LIKE e ORDER BY dos slides
 ```
+
+A pasta `resolucao-original/` guarda, **sem alterações**, os arquivos exatamente como foram feitos na aula, e `resolucao/` guarda a versão **já corrigida**. O que mudou de uma para a outra está em [Correções aplicadas à resolução](#correções-aplicadas-à-resolução); para comparar, basta abrir o mesmo arquivo nas duas pastas.
 
 A pasta `resolucao/` guarda as respostas no formato em que foram feitas na aula (um arquivo `.sql` com os blocos numerados e o documento Word). A pasta `sql/` traz a **mesma resolução** dividida em scripts numerados, mais os exemplos dos slides. As duas versões foram executadas e geram bancos idênticos (estrutura e dados). As correções feitas em relação às respostas originais estão em [Correções aplicadas à resolução](#correções-aplicadas-à-resolução).
 

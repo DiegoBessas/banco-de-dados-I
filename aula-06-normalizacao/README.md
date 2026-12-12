@@ -23,12 +23,15 @@ aula-06-normalizacao/
 │   └── errata-slides.md                    # erros de digitação e pontos de modelagem dos slides
 ├── resolucao/
 │   └── prova_etapa02.sql                   # respostas da prova da 2ª etapa, com as correções listadas abaixo
+├── resolucao-original/                     # arquivos como foram feitos na aula, antes das correções
 └── sql/
     ├── 00-criar-bancos.sql                 # cria os 2 bancos da aula
     ├── 01-exemplos-dos-slides.sql          # os 4 exemplos dos slides: tabela "antes" e tabelas "depois"
     ├── 02-exercicios-dos-slides.sql        # resolução de referência dos 3 exercícios dos slides
     └── 03-prova-etapa-02.sql               # a prova, em script executável
 ```
+
+A pasta `resolucao-original/` guarda, **sem alterações**, os arquivos exatamente como foram feitos na aula, e `resolucao/` guarda a versão **já corrigida**. O que mudou de uma para a outra está em [Correções aplicadas à prova](#correções-aplicadas-à-prova); para comparar, basta abrir o mesmo arquivo nas duas pastas.
 
 Os slides desta aula não trazem código: as tabelas são imagens e a "resposta" de cada exemplo é um desenho de como as tabelas ficam. Por isso `01-exemplos-dos-slides.sql` transforma cada exemplo em tabelas reais, com os mesmos dados dos slides. **`02-exercicios-dos-slides.sql` é uma resolução de referência escrita para este repositório**, porque os slides só trazem os enunciados dos exercícios. A pasta `resolucao/` tem o arquivo da prova **já corrigido** (as correções estão em [Correções aplicadas à prova](#correções-aplicadas-à-prova)), e `03-prova-etapa-02.sql` é o mesmo conteúdo com `drop table if exists` no início de cada exercício, para poder executar de novo.
 

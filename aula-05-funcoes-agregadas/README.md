@@ -29,6 +29,7 @@ aula-05-funcoes-agregadas/
 ├── resolucao/                                  # resolução da aula, com as correções listadas abaixo
 │   ├── sistema_vendas_online.sql               # atividade: tabelas, dados e consultas
 │   └── exercicios_funcoes_agregadas.sql        # lista de 10 exercícios
+├── resolucao-original/                         # arquivos como foram feitos na aula, antes das correções
 └── sql/                                        # a mesma resolução em scripts executáveis
     ├── 00-criar-bancos.sql                     # cria os 3 bancos da aula
     ├── 01-exemplos-dos-slides.sql              # SERIAL, COUNT, SUM, AVG, MIN, MAX, GROUP BY e HAVING
@@ -37,6 +38,8 @@ aula-05-funcoes-agregadas/
     ├── 04-vendas-online-consultas.sql          # atividade, entrega 4: as 6 consultas
     └── 05-exercicios-funcoes-agregadas.sql     # lista de 10 exercícios
 ```
+
+A pasta `resolucao-original/` guarda, **sem alterações**, os arquivos exatamente como foram feitos na aula, e `resolucao/` guarda a versão **já corrigida**. O que mudou de uma para a outra está em [Correções aplicadas](#correções-aplicadas); para comparar, basta abrir o mesmo arquivo nas duas pastas.
 
 A pasta `resolucao/` tem os arquivos feitos na aula, **já corrigidos**: os erros que impediam a execução e as inconsistências nos dados e no diagrama foram ajustados e estão listados em [Correções aplicadas](#correções-aplicadas). A pasta `sql/` traz o mesmo conteúdo dividido em scripts numerados, um por entrega da atividade, que rodam do começo ao fim e podem ser repetidos. O `01-exemplos-dos-slides.sql` é complementar: executa os exemplos dos slides, que citam tabelas sem mostrar os dados. O `docx` é o enunciado dos 10 exercícios, com os dados de exemplo e a consulta de cada um.
 

@@ -24,12 +24,16 @@ aula-04-delete-e-update/
 │   └── errata-slides.md                        # exemplos dos slides que não executam, com a correção
 ├── resolucao/
 │   └── prova_etapa01.sql                       # respostas da prova (com a questão 9 corrigida)
+├── resolucao-original/                         # arquivos como foram feitos na aula, antes das correções
+│   └── prova_etapa01.sql
 └── sql/                                        # scripts executáveis, numerados na ordem de execução
     ├── 00-criar-bancos.sql                     # cria os bancos aula_delete_update e prova_etapa01
     ├── 01-exemplos-dos-slides.sql              # UPDATE, DELETE, boas práticas e DELETE com FK
     ├── 02-atividades-dos-slides.sql            # as duas atividades dos slides (resolução de referência)
     └── 03-prova-etapa-01.sql                   # questões 6 a 10 da prova, prontas para executar
 ```
+
+A pasta `resolucao-original/` guarda, **sem alterações**, os arquivos exatamente como foram feitos na aula, e `resolucao/` guarda a versão **já corrigida**. O que mudou de uma para a outra está em [Correção aplicada à prova](#correção-aplicada-à-prova); para comparar, basta abrir o mesmo arquivo nas duas pastas.
 
 Os arquivos enviados da aula são os slides e a resolução da prova. **A resolução das duas atividades dos slides não estava entre eles**, então `02-atividades-dos-slides.sql` é uma resolução de referência, com dados fictícios, escrita para este repositório. O `01-exemplos-dos-slides.sql` também é complementar: executa todos os exemplos de sintaxe dos slides, que citam tabelas sem mostrar a estrutura. Já `resolucao/prova_etapa01.sql` é o arquivo da prova, com a questão 9 corrigida (veja [Correção aplicada à prova](#correção-aplicada-à-prova)); `03-prova-etapa-01.sql` traz as mesmas respostas, só com ponto e vírgula ao fim dos comandos e um complemento ao final.
 

@@ -23,6 +23,8 @@ aula-07-funcoes-internas/
 │   └── errata-slides.md                        # exemplos e enunciados dos slides que não executam, com a correção
 ├── resolucao/
 │   └── funcoes_matematicas_e_strings.sql       # respostas dos exercícios de matemáticas e strings 1 a 5, corrigidas
+├── resolucao-original/                         # arquivos como foram feitos na aula, antes das correções
+│   └── funcoes_matematicas_e_strings.sql
 └── sql/
     ├── 00-criar-bancos.sql                     # cria o banco da aula
     ├── 01-exemplos-dos-slides.sql              # todos os exemplos dos slides, executáveis
@@ -31,6 +33,8 @@ aula-07-funcoes-internas/
     ├── 04-exercicios-funcoes-data-hora.sql     # exercícios de data e hora (resolução de referência)
     └── 05-exercicios-funcoes-condicionais.sql  # exercícios de condicionais (resolução de referência)
 ```
+
+A pasta `resolucao-original/` guarda, **sem alterações**, os arquivos exatamente como foram feitos na aula, e `resolucao/` guarda a versão **já corrigida**. O que mudou de uma para a outra está em [Correções aplicadas à resolução](#correções-aplicadas-à-resolução); para comparar, basta abrir o mesmo arquivo nas duas pastas.
 
 O arquivo de respostas feito na aula cobre **os exercícios de funções matemáticas e os cinco primeiros exercícios de strings**. Os exercícios da tabela `clientes` (strings), de data e hora e de condicionais **não estavam nele**; para que a pasta cubra a aula inteira, os scripts `03` (parte B), `04` e `05` trazem uma **resolução de referência, escrita para este repositório**, com dados fictícios e marcada como tal no cabeçalho de cada arquivo. Os scripts `02` e `03` (parte A) trazem as mesmas consultas de `resolucao/`, que já está corrigida (ver [Correções aplicadas à resolução](#correções-aplicadas-à-resolução)). Tudo fica em um banco só (`aula_funcoes_internas`), com um schema para cada parte (`exemplos`, `matematicas`, `strings`, `datas` e `condicionais`), porque as tabelas `clientes`, `produtos` e `funcionarios` se repetem com colunas diferentes.
 
