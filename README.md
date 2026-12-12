@@ -41,7 +41,7 @@ banco-de-dados-I/
 └── aula-04-delete-e-update/
     ├── README.md
     ├── material/            # slides e errata dos slides
-    ├── resolucao-original/  # respostas da prova, como foram feitas na aula
+    ├── resolucao/           # respostas da prova, com a questão 9 corrigida
     └── sql/                 # scripts SQL executáveis
 ```
 
@@ -55,5 +55,5 @@ banco-de-dados-I/
 
 - Uma pasta por aula, nomeada `aula-NN-tema`.
 - Scripts SQL numerados (`00-`, `01-`, ...) na ordem em que devem ser executados.
-- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/` (já corrigidas) ou, quando mantidas exatamente como foram feitas na aula, em `resolucao-original/`.
+- Material original em `material/`, sem alterações; respostas dos exercícios em `resolucao/` (já corrigidas), quando existirem.
 - Nenhuma senha ou dado de conexão é guardado no repositório.

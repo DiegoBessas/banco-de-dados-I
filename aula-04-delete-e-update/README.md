@@ -22,8 +22,8 @@ aula-04-delete-e-update/
 ├── material/
 │   ├── slides-aula-04-delete-e-update.pdf      # slides da aula (original, sem alterações)
 │   └── errata-slides.md                        # exemplos dos slides que não executam, com a correção
-├── resolucao-original/
-│   └── prova_etapa01.sql                       # respostas da prova, exatamente como foram feitas
+├── resolucao/
+│   └── prova_etapa01.sql                       # respostas da prova (com a questão 9 corrigida)
 └── sql/                                        # scripts executáveis, numerados na ordem de execução
     ├── 00-criar-bancos.sql                     # cria os bancos aula_delete_update e prova_etapa01
     ├── 01-exemplos-dos-slides.sql              # UPDATE, DELETE, boas práticas e DELETE com FK
@@ -31,7 +31,7 @@ aula-04-delete-e-update/
     └── 03-prova-etapa-01.sql                   # questões 6 a 10 da prova, prontas para executar
 ```
 
-Os arquivos enviados da aula são os slides e a resolução da prova. **A resolução das duas atividades dos slides não estava entre eles**, então `02-atividades-dos-slides.sql` é uma resolução de referência, com dados fictícios, escrita para este repositório. O `01-exemplos-dos-slides.sql` também é complementar: executa todos os exemplos de sintaxe dos slides, que citam tabelas sem mostrar a estrutura. Já `resolucao-original/prova_etapa01.sql` é o arquivo da aula, sem alterações; `03-prova-etapa-01.sql` traz as mesmas respostas, só com ponto e vírgula ao fim dos comandos.
+Os arquivos enviados da aula são os slides e a resolução da prova. **A resolução das duas atividades dos slides não estava entre eles**, então `02-atividades-dos-slides.sql` é uma resolução de referência, com dados fictícios, escrita para este repositório. O `01-exemplos-dos-slides.sql` também é complementar: executa todos os exemplos de sintaxe dos slides, que citam tabelas sem mostrar a estrutura. Já `resolucao/prova_etapa01.sql` é o arquivo da prova, com a questão 9 corrigida (veja [Correção aplicada à prova](#correção-aplicada-à-prova)); `03-prova-etapa-01.sql` traz as mesmas respostas, só com ponto e vírgula ao fim dos comandos e um complemento ao final.
 
 ## Conceitos
 
@@ -217,14 +217,21 @@ O enunciado da prova não está nos arquivos enviados; pelo código, as questõe
 |---|---|---|
 | 1 | 2025-09-01 | Diego |
 
-## Observações sobre a resolução
+**Complemento (não faz parte da prova)** — com a questão 9 corrigida, o mesmo cliente aceita um segundo pedido:
 
-Os arquivos de `resolucao-original/` foram preservados como estavam. Ao executá-los no PostgreSQL 16, apareceu o que segue; o `sql/03-prova-etapa-01.sql` corrige o item 1 e mantém o resto como estava.
-
-| # | Onde | O que foi encontrado | No `sql/03-prova-etapa-01.sql` |
+| id | data | valor | nome |
 |---|---|---|---|
-| 1 | Todo o arquivo | Os comandos não terminam com `;`. Executados um a um, rodam sem erro (11 comandos); enviados juntos, como em `psql -f`, o PostgreSQL lê tudo como um comando só e acusa erro de sintaxe no segundo | `;` ao fim de cada comando |
-| 2 | Questão 9 | `cliente_id` foi criada com `unique`, o que faz de clientes e pedidos uma relação **1:1**: o cliente 1, que já tem um pedido, não pode ter um segundo (`duplicate key ... pedidos_cliente_id_key`). Em um modelo de pedidos o usual é 1:N (um cliente com vários pedidos), como no primeiro exercício da Aula 03, mas o enunciado da prova não faz parte dos arquivos, então não é possível afirmar qual era o pedido | Mantido como estava. Se o enunciado dizia que um cliente pode ter vários pedidos, basta retirar o `unique` |
+| 1 | 2025-09-01 | 1500.00 | Diego |
+| 2 | 2025-09-02 | 300.00 | Diego |
+
+## Correção aplicada à prova
+
+Ao executar o arquivo da prova no PostgreSQL 16, os pontos abaixo apareceram.
+
+| # | Onde | O que foi encontrado | Situação |
+|---|---|---|---|
+| 1 | Questão 9 | `cliente_id` foi criada com `unique`, o que fazia de clientes e pedidos uma relação **1:1**: o cliente 1, que já tem um pedido, não podia ter um segundo (`duplicate key ... pedidos_cliente_id_key`). Em pedidos o usual é 1:N (um cliente com vários pedidos), como no primeiro exercício da Aula 03 | **Corrigido** em `resolucao/prova_etapa01.sql` e em `sql/03-prova-etapa-01.sql`: `unique` retirado. O enunciado da prova não faz parte dos arquivos enviados; a correção assume que um cliente pode ter vários pedidos |
+| 2 | Todo o arquivo | Os comandos não terminam com `;`. Executados um a um, rodam sem erro (11 comandos); enviados juntos, como em `psql -f`, o PostgreSQL lê tudo como um comando só e acusa erro de sintaxe no segundo | Corrigido apenas em `sql/03-prova-etapa-01.sql`; `resolucao/prova_etapa01.sql` segue no formato da prova |
 | 3 | Questões 6 a 10 | A prova só usa `create`, `insert` e `select`; o arquivo não tem nenhum `delete` ou `update` | — |
 
 ## Observações sobre os slides
